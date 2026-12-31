@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Крокодил — покажи, угадай, победи!</title>
+<meta name="description" content="Крокодил — весёлая игра в жесты для компании: аниме, алкоголь, 18+, Новый год и случайные слова. Выбирай сложность, показывай жестами и зарабатывай баллы.">
+<meta name="theme-color" content="#0b1f19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23c8f560'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle'%3E%F0%9F%90%8A%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ BASE ============ */
+:root{
+  --bg:#0a1c17;
+  --bg-soft:#102a22;
+  --cream:#fff6e4;
+  --paper:#fffaf0;
+  --ink:#10201c;
+  --ink-soft:#34473f;
+  --muted:#a7bcb1;
+  --muted-dark:#72847a;
+  --lime:#c8f560;
+  --lime-bright:#d7ff73;
+  --coral:#ff6b57;
+  --amber:#ffc24b;
+  --pink:#ff8fd4;
+  --sky:#6fd7ff;
+  --violet:#b49bff;
+  --shadow:#06120e;
+  --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Roboto","Helvetica Neue",Arial,sans-serif;
+  --grad-party:linear-gradient(90deg,#c8f560 0 20%,#ffc24b 20% 40%,#ff6b57 40% 60%,#ff8fd4 60% 80%,#6fd7ff 80% 100%);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--cream);
+  font-family:var(--font);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;}
+button:disabled{cursor:not-allowed;}
+::selection{background:var(--lime);color:var(--ink);}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+[hidden]{display:none!important;}
+
+/* ============ BACKGROUND ============ */
+.bg-scene{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 6% 2%,rgba(200,245,96,.16),transparent 62%),
+    radial-gradient(820px 620px at 96% 12%,rgba(255,107,87,.13),transparent 60%),
+    radial-gradient(900px 700px at 72% 104%,rgba(111,215,255,.09),transparent 62%),
+    linear-gradient(160deg,#0a1c17 0%,#0d241d 52%,#091813 100%);
+}
+.bg-scene::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,246,228,.07) 1px,transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 75% at 50% 35%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 90% 75% at 50% 35%,#000 10%,transparent 78%);
+}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:orbFloat 16s ease-in-out infinite alternate;}
+.orb-1{width:420px;height:420px;background:#7fae2d;left:-140px;top:-120px;}
+.orb-2{width:380px;height:380px;background:#c9483a;right:-130px;top:18%;animation-delay:-5s;opacity:.35;}
+.orb-3{width:360px;height:360px;background:#2a8da6;left:32%;bottom:-220px;animation-delay:-9s;opacity:.3;}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(40px,34px,0) scale(1.12);}}
+.confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;}
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
+
+/* ============ TOPBAR ============ */
+.topbar{width:100%;max-width:1280px;margin:0 auto;padding:22px 32px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto;}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--cream);text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.04em;text-transform:uppercase;line-height:1;user-select:none;}
+.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);border:2px solid var(--ink);box-shadow:0 4px 0 rgba(4,14,11,.55);display:grid;place-items:center;font-size:24px;line-height:1;transform:rotate(-4deg);}
+.brand small{display:block;font-size:9px;letter-spacing:.16em;color:var(--muted);font-weight:800;margin-top:3px;}
+.topbar-actions{display:flex;align-items:center;gap:9px;}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(255,246,228,.18);background:rgba(255,246,228,.06);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:17px;line-height:1;transition:transform .16s,background .16s,border-color .16s;padding:0;backdrop-filter:blur(8px);}
+.icon-btn:hover{background:rgba(255,246,228,.13);border-color:rgba(255,246,228,.34);transform:translateY(-1px);}
+.icon-btn:active{transform:translateY(1px);}
+.icon-btn svg{width:21px;height:21px;display:block;}
+.icon-btn.is-off{color:#8aa096;}
+.topbar .btn{padding:11px 18px;font-size:14px;min-height:44px;}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid transparent;border-radius:16px;font-weight:800;line-height:1.15;text-decoration:none;user-select:none;white-space:nowrap;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease;}
+.btn svg{flex:0 0 auto;}
+.btn:active:not(:disabled){transform:translateY(2px);}
+.btn-primary{background:var(--lime);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 var(--shadow),0 14px 24px rgba(0,0,0,.24);}
+.btn-primary:hover:not(:disabled){background:var(--lime-bright);transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow),0 18px 28px rgba(0,0,0,.28);}
+.btn-primary:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--shadow);}
+.btn-primary:disabled{background:#7d8a68;border-color:#111d18;color:#1b2a23;opacity:.62;box-shadow:none;}
+.btn-dark{background:var(--ink);color:var(--cream);border-color:var(--ink);box-shadow:0 4px 0 rgba(16,32,28,.22);}
+.btn-dark:hover:not(:disabled){background:#1c332c;transform:translateY(-1px);box-shadow:0 5px 0 rgba(16,32,28,.24);}
+.btn-dark:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 rgba(16,32,28,.22);}
+.btn-ghost{background:rgba(255,246,228,.07);color:var(--cream);border-color:rgba(255,246,228,.22);}
+.btn-ghost:hover:not(:disabled){background:rgba(255,246,228,.14);border-color:rgba(255,246,228,.4);transform:translateY(-1px);}
+.btn-danger{background:var(--coral);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 var(--shadow);}
+.btn-danger:hover:not(:disabled){background:#ff8170;transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow);}
+.btn-danger:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--shadow);}
+.btn-xl{padding:17px 28px;font-size:18px;border-radius:18px;min-height:58px;}
+.btn-lg{padding:14px 22px;font-size:16px;min-height:52px;}
+.btn-md{padding:12px 17px;font-size:14.5px;border-radius:14px;min-height:46px;}
+.btn-sm{padding:9px 13px;font-size:13px;border-radius:12px;min-height:38px;}
+.btn-block{width:100%;}
+
+/* ============ SETUP ============ */
+.setup-shell{width:100%;max-width:1280px;margin:0 auto;padding:26px 32px 56px;flex:1;}
+.setup-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(28px,4vw,56px);align-items:start;}
+.hero{padding-top:clamp(6px,3.5vh,42px);position:relative;min-width:0;}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:rgba(200,245,96,.11);border:1px solid rgba(200,245,96,.28);color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;line-height:1;}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(200,245,96,.16);flex:0 0 auto;}
+.eyebrow.warm{background:rgba(255,194,75,.12);border-color:rgba(255,194,75,.3);color:var(--amber);}
+.hero h1{font-size:clamp(50px,6.2vw,90px);line-height:.93;letter-spacing:-.045em;margin:22px 0 22px;font-weight:900;text-transform:uppercase;max-width:560px;}
+.hero h1 .line{display:block;}
+.hero h1 .accent{color:var(--lime);display:inline-block;position:relative;z-index:0;}
+.hero h1 .accent::after{content:"";position:absolute;z-index:-1;left:2%;right:-4%;bottom:.03em;height:.14em;border-radius:999px;background:var(--coral);transform:rotate(-1.4deg);}
+.hero-lede{font-size:clamp(15.5px,1.3vw,18.5px);line-height:1.58;color:#b8cbc1;max-width:540px;margin:0 0 28px;}
+.hero-lede strong{color:var(--cream);font-weight:700;}
+.steps{display:grid;gap:10px;max-width:510px;}
+.step{display:flex;align-items:flex-start;gap:13px;padding:11px 14px;border-radius:16px;background:rgba(255,246,228,.045);border:1px solid rgba(255,246,228,.085);backdrop-filter:blur(6px);}
+.step-num{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:var(--ink);font-size:15px;line-height:1;border:1.5px solid rgba(6,18,14,.55);box-shadow:0 3px 0 rgba(4,14,11,.45);}
+.step:nth-child(1) .step-num{background:var(--lime);transform:rotate(-3deg);}
+.step:nth-child(2) .step-num{background:var(--amber);transform:rotate(2deg);}
+.step:nth-child(3) .step-num{background:var(--coral);transform:rotate(-2deg);}
+.step-body strong{display:block;font-size:15.5px;line-height:1.25;color:var(--cream);margin-bottom:2px;}
+.step-body span{display:block;font-size:13px;line-height:1.42;color:#9fb4a9;}
+.hero-art{position:absolute;right:-6px;top:26px;width:210px;height:320px;pointer-events:none;}
+.hero-croc{position:absolute;right:12px;top:0;width:70px;height:70px;border-radius:23px;background:var(--lime);border:2px solid var(--ink);box-shadow:0 6px 0 rgba(4,14,11,.55);display:grid;place-items:center;font-size:38px;line-height:1;transform:rotate(7deg);}
+.float-card{position:absolute;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:15px;padding:10px 13px 11px;display:flex;flex-direction:column;gap:3px;line-height:1;box-shadow:0 6px 0 rgba(4,14,11,.55);white-space:nowrap;}
+.float-card small{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5b6d63;}
+.float-card b{font-size:18px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;}
+.float-card.f1{right:4px;top:102px;transform:rotate(5deg);background:#f5ffd9;}
+.float-card.f2{right:34px;top:184px;transform:rotate(-5deg);background:#e3f7ff;}
+.float-card.f3{right:0;top:260px;transform:rotate(3deg);background:#fff0d2;}
+
+.setup-panel{position:relative;background:var(--cream);color:var(--ink);border-radius:30px;padding:29px 28px 24px;box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.35);overflow:hidden;min-width:0;}
+.setup-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--grad-party);}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;}
+.panel-kicker{margin:0 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted-dark);}
+.panel-head h2{margin:0;font-size:clamp(24px,2.2vw,30px);line-height:1.04;letter-spacing:-.03em;font-weight:900;}
+.panel-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:#f0e8d7;color:var(--ink-soft);font-size:12px;font-weight:800;line-height:1;white-space:nowrap;}
+.field{margin-bottom:16px;}
+.field-label{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3b4f46;line-height:1.2;}
+.step-dot{flex:0 0 22px;width:22px;height:22px;border-radius:8px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:11.5px;font-weight:900;letter-spacing:0;line-height:1;}
+.field-hint{margin-left:auto;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted-dark);white-space:nowrap;}
+.add-row{display:flex;gap:8px;}
+.text-input{flex:1;min-width:0;height:48px;padding:0 15px;border-radius:14px;border:2px solid #dcd3c1;background:#fff;color:var(--ink);font-size:15.5px;font-weight:600;outline:none;transition:border-color .16s,box-shadow .16s;}
+.text-input::placeholder{color:#a39f93;font-weight:500;}
+.text-input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(200,245,96,.55);}
+.add-row .btn{height:48px;padding:0 17px;flex:0 0 auto;}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:40px;align-items:center;}
+.roster-empty{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 13px;border-radius:12px;border:1.5px dashed #d6cdbb;color:#5f7268;font-size:12.5px;font-weight:600;line-height:1.3;}
+.player-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 6px 5px 6px;border-radius:999px;background:#fff;border:1.5px solid #dcd3c1;font-weight:700;font-size:14px;line-height:1.2;max-width:100%;animation:chipIn .24s cubic-bezier(.2,1.4,.4,1) both;}
+.player-chip .avatar{width:28px;height:28px;font-size:11.5px;}
+.player-chip .chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px;}
+.chip-remove{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:0;background:#f0e8d9;color:#5c6e65;display:grid;place-items:center;padding:0;transition:background .15s,color .15s,transform .15s;}
+.chip-remove:hover{background:var(--coral);color:var(--ink);transform:rotate(90deg);}
+.chip-remove svg{width:12px;height:12px;display:block;}
+.avatar{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--player-color,var(--lime));color:#10201c;font-weight:900;font-size:14px;line-height:1;border:1.5px solid rgba(16,32,28,.18);text-transform:uppercase;user-select:none;}
+.form-error{margin:6px 0 0;min-height:16px;font-size:12.5px;font-weight:700;color:#c63c2b;line-height:1.25;}
+.form-error.shake{animation:shake .3s ease;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.field-row .field{margin-bottom:15px;min-width:0;}
+.field-row .field-label{gap:6px;}
+.field-row .field-hint{display:none;}
+.segmented{display:flex;gap:4px;padding:4px;background:#ece4d3;border:1.5px solid #dfd6c4;border-radius:14px;}
+.seg-btn{flex:1;min-width:0;border:0;background:transparent;border-radius:10px;padding:9px 4px;font-weight:800;font-size:14px;line-height:1;color:#62746a;transition:background .15s,color .15s,box-shadow .15s,transform .15s;}
+.seg-btn:hover{color:var(--ink);}
+.seg-btn.is-active{background:var(--ink);color:var(--cream);box-shadow:0 2px 0 rgba(0,0,0,.24);}
+.seg-btn--inf{font-size:18px;font-weight:900;letter-spacing:0;}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.theme-tile{position:relative;display:flex;align-items:center;gap:9px;min-height:56px;padding:9px 34px 9px 9px;border-radius:15px;border:1.5px solid #dcd3c1;background:#fff;color:var(--ink);text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s,background .15s;overflow:hidden;}
+.theme-tile:hover{border-color:#b9ad99;transform:translateY(-1px);box-shadow:0 5px 12px rgba(16,32,28,.08);}
+.theme-tile[data-cat="random"]{grid-column:1 / -1;}
+.theme-icon{flex:0 0 36px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;line-height:1;background:var(--tint,#eee);border:1.5px solid rgba(16,32,28,.1);font-weight:900;}
+.theme-icon.text{font-size:13px;letter-spacing:-.02em;}
+.theme-text{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.theme-name{font-size:14px;font-weight:800;line-height:1.15;white-space:nowrap;}
+.theme-desc{font-size:11px;font-weight:600;line-height:1.2;color:#7c8c83;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.theme-check{position:absolute;right:10px;top:50%;width:22px;height:22px;border-radius:50%;border:2px solid #d6ccb9;display:grid;place-items:center;color:transparent;transform:translateY(-50%);transition:background .15s,border-color .15s,color .15s,transform .15s;background:#fff;}
+.theme-check svg{width:12px;height:12px;display:block;stroke-width:3.2;}
+.theme-tile.is-active{border-color:var(--ink);background:var(--tint,#f4f4f4);box-shadow:0 4px 0 rgba(16,32,28,.16);}
+.theme-tile.is-active .theme-check{background:var(--ink);border-color:var(--ink);color:var(--lime);transform:translateY(-50%) scale(1.04);}
+.theme-tile[data-cat="anime"]{--tint:#ffe2f4;--cat:#ff8fd4;}
+.theme-tile[data-cat="alcohol"]{--tint:#fff0d2;--cat:#ffb648;}
+.theme-tile[data-cat="adult"]{--tint:#ffe1e6;--cat:#ff6b85;}
+.theme-tile[data-cat="newyear"]{--tint:#dff6ff;--cat:#6fd7ff;}
+.theme-tile[data-cat="random"]{--tint:#eefbc9;--cat:#b8ee4b;}
+.age-note{margin:9px 0 0;padding:8px 11px;border-radius:11px;background:#ffe1e6;color:#8f2035;font-size:12px;font-weight:700;line-height:1.35;border:1px solid rgba(143,32,53,.16);}
+.start-zone{margin-top:17px;padding-top:17px;border-top:1.5px dashed #d5cbb8;}
+.start-hint{margin:9px 0 0;text-align:center;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--muted-dark);min-height:17px;}
+
+/* ============ ANIMATIONS (COMMON) ============ */
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(40px,34px,0) scale(1.12);}}
+@keyframes chipIn{from{opacity:0;transform:translateY(5px) scale(.92);}to{opacity:1;transform:none;}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}50%{transform:translateX(5px);}75%{transform:translateX(-3px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+@keyframes popIn{0%{opacity:0;transform:scale(.86);}70%{transform:scale(1.03);}100%{opacity:1;transform:scale(1);}}
+@keyframes dealIn{0%{opacity:0;transform:translateY(26px) rotate(2.5deg) scale(.95);}100%{opacity:1;transform:none;}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot,0deg));}50%{transform:translateY(-7px) rotate(var(--rot,0deg));}}
+@keyframes pulseSoft{0%,100%{opacity:1;}50%{opacity:.55;}}
+@keyframes scorePop{0%{transform:scale(1);}40%{transform:scale(1.35);color:var(--lime);}100%{transform:scale(1);}}
+@keyframes deltaFloat{0%{opacity:0;transform:translateY(6px) scale(.8);}20%{opacity:1;transform:translateY(-2px) scale(1.08);}100%{opacity:0;transform:translateY(-24px) scale(1);}}
+/* ============ GAME LAYOUT ============ */
+.game-shell{width:100%;max-width:1280px;margin:0 auto;padding:22px 32px 40px;flex:1;display:flex;flex-direction:column;min-height:0;}
+.game-layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px;align-items:start;flex:1;}
+.scoreboard{position:sticky;top:18px;background:rgba(255,246,228,.055);border:1px solid rgba(255,246,228,.11);border-radius:24px;padding:18px 13px 14px;backdrop-filter:blur(10px);min-width:0;}
+.score-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5px 12px;}
+.score-head h2{margin:0;font-size:12px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#c7d8ce;line-height:1;}
+.score-round{font-size:11px;font-weight:800;line-height:1;color:var(--ink);background:var(--amber);padding:5px 8px;border-radius:999px;white-space:nowrap;}
+.score-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;}
+.score-row{position:relative;display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:14px;border:1.5px solid transparent;min-width:0;transition:background .2s,border-color .2s;}
+.score-row.is-active{background:rgba(200,245,96,.1);border-color:rgba(200,245,96,.36);}
+.score-row .avatar{width:34px;height:34px;font-size:13px;}
+.score-info{min-width:0;flex:1;}
+.score-name{display:block;font-weight:700;font-size:14px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--cream);}
+.score-role{display:block;font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.2;margin-top:2px;min-height:11px;}
+.score-row.is-active .score-role{color:var(--lime);}
+.score-value{font-size:20px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:22px;text-align:right;}
+.score-value.is-negative{color:#ff9787;}
+.score-value.bump{animation:scorePop .45s ease;}
+.score-delta{position:absolute;right:10px;top:0;font-size:12px;font-weight:900;pointer-events:none;animation:deltaFloat 1.15s ease forwards;color:var(--lime);text-shadow:0 1px 6px rgba(0,0,0,.4);}
+.score-delta.neg{color:#ff9787;}
+.score-foot{margin:12px 4px 0;padding-top:11px;border-top:1px dashed rgba(255,246,228,.13);font-size:11.5px;line-height:1.45;color:#95aba0;}
+.score-foot b{color:var(--lime);font-weight:700;}
+
+.arena{position:relative;min-height:600px;display:flex;flex-direction:column;background:rgba(255,246,228,.045);border:1px solid rgba(255,246,228,.1);border-radius:30px;padding:clamp(22px,3.2vw,40px);backdrop-filter:blur(8px);overflow:hidden;min-width:0;}
+.arena::before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;right:-200px;top:-250px;background:radial-gradient(circle,rgba(200,245,96,.11),transparent 68%);pointer-events:none;}
+.arena > *{position:relative;z-index:1;}
+.arena:focus{outline:none;}
+
+/* ---- INTRO ---- */
+.intro-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0;animation:fadeUp .35s ease both;}
+.turn-kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,246,228,.08);border:1px solid rgba(255,246,228,.13);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#b9cdc2;line-height:1;}
+.intro-avatar{width:106px;height:106px;font-size:42px;margin:24px 0 18px;border-width:2.5px;box-shadow:0 0 0 9px rgba(255,246,228,.06),0 10px 0 rgba(4,14,11,.4);transform:rotate(-3deg);}
+.intro-screen h2{margin:0 0 10px;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.04em;font-weight:900;overflow-wrap:anywhere;max-width:100%;}
+.intro-screen h2:focus{outline:none;}
+.intro-text{margin:0;max-width:520px;color:#b3c7bc;font-size:16px;line-height:1.55;}
+.intro-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 26px;}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,246,228,.07);border:1px solid rgba(255,246,228,.12);font-size:13px;font-weight:700;color:#d9e5dd;line-height:1.1;white-space:nowrap;}
+.pill svg{width:15px;height:15px;flex:0 0 auto;}
+.intro-note{margin:14px 0 0;font-size:12px;color:#849b8f;line-height:1.4;}
+
+/* ---- OFFER ---- */
+.offer-screen{display:flex;flex-direction:column;flex:1;animation:fadeUp .35s ease both;}
+.offer-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:18px;}
+.offer-head > div:first-child{min-width:0;}
+.offer-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.cat-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1;color:var(--ink);background:var(--cat,#eee);border:1.5px solid rgba(16,32,28,.18);white-space:nowrap;}
+.cat-pill .cat-emoji{font-size:14px;line-height:1;}
+.cat-pill .cat-age{font-size:11px;font-weight:900;letter-spacing:.02em;line-height:1;padding:2px 5px;border-radius:6px;background:rgba(16,32,28,.85);color:#ffe3e8;}
+.cat-pill[data-cat="anime"]{--cat:#ff9bd8;}
+.cat-pill[data-cat="alcohol"]{--cat:#ffc45a;}
+.cat-pill[data-cat="adult"]{--cat:#ff8a9e;}
+.cat-pill[data-cat="newyear"]{--cat:#84dcff;}
+.cat-pill[data-cat="random"]{--cat:#c8f560;}
+.turn-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,246,228,.07);border:1px solid rgba(255,246,228,.13);font-size:12.5px;font-weight:700;color:#c4d5cb;line-height:1;white-space:nowrap;}
+.turn-pill svg{width:13px;height:13px;flex:0 0 auto;}
+.offer-head h2{margin:0 0 7px;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.035em;font-weight:900;}
+.offer-head h2:focus{outline:none;}
+.offer-head p{margin:0;max-width:560px;color:#adc1b6;font-size:14.5px;line-height:1.48;}
+.offer-score{flex:0 0 auto;text-align:right;padding:10px 14px;border-radius:16px;background:rgba(200,245,96,.09);border:1px solid rgba(200,245,96,.22);line-height:1.1;}
+.offer-score span{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#a5bd96;margin-bottom:4px;}
+.offer-score strong{font-size:24px;font-weight:900;color:var(--lime);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.offer-score.is-negative{background:rgba(255,107,87,.1);border-color:rgba(255,107,87,.3);}
+.offer-score.is-negative strong{color:#ff9787;}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px;}
+.word-card{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:14px;min-height:326px;padding:24px 18px 18px;border-radius:24px;border:2px solid var(--ink);background:var(--card-bg);color:var(--ink);text-align:left;box-shadow:0 8px 0 var(--shadow),0 18px 28px rgba(0,0,0,.2);overflow:hidden;isolation:isolate;transition:transform .18s cubic-bezier(.2,.9,.3,1.25),box-shadow .18s ease;animation:dealIn .42s cubic-bezier(.2,.9,.3,1.05) both;}
+.word-card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--tier);z-index:-1;}
+.word-card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-64px;top:-52px;background:var(--tier);opacity:.22;z-index:-1;}
+.word-card:nth-child(2){animation-delay:.07s;}
+.word-card:nth-child(3){animation-delay:.14s;}
+.word-card:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:0 13px 0 var(--shadow),0 24px 34px rgba(0,0,0,.26);}
+.word-card:nth-child(2):hover{transform:translateY(-7px) rotate(.5deg);}
+.word-card:active{transform:translateY(-1px);box-shadow:0 4px 0 var(--shadow);}
+.word-card:focus-visible{outline:3px solid var(--sky);outline-offset:4px;}
+.word-card--easy,.active-word-card--easy{--tier:#b8ee4b;--card-bg:#f3ffd9;}
+.word-card--medium,.active-word-card--medium{--tier:#ffc24b;--card-bg:#fff4d8;}
+.word-card--hard,.active-word-card--hard{--tier:#ff7f6c;--card-bg:#ffe9e3;}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+.diff-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--tier);border:1.5px solid rgba(16,32,28,.75);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--ink);white-space:nowrap;}
+.diff-pill i{width:6px;height:6px;border-radius:50%;background:var(--ink);display:block;flex:0 0 auto;}
+.points-badge{font-size:13px;font-weight:900;line-height:1;color:var(--ink);white-space:nowrap;letter-spacing:-.01em;}
+.card-word{display:flex;align-items:center;font-weight:900;letter-spacing:-.015em;line-height:1.02;text-transform:uppercase;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%;font-size:clamp(26px,2.55vw,38px);flex:1;}
+.card-word.len-m{font-size:clamp(22px,2.15vw,32px);}
+.card-word.len-l{font-size:18px;font-size:clamp(18px,1.8vw,26px);}
+.card-word.len-xl{font-size:clamp(16px,1.55vw,22px);line-height:1.08;}
+.card-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 12px;border-radius:13px;background:rgba(16,32,28,.08);font-size:12.5px;font-weight:800;line-height:1;color:var(--ink);transition:background .16s,color .16s;flex:0 0 auto;}
+.card-cta svg{width:16px;height:16px;transition:transform .16s;}
+.word-card:hover .card-cta{background:var(--ink);color:var(--cream);}
+.word-card:hover .card-cta svg{transform:translateX(3px);}
+.replace-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:auto;padding-top:2px;}
+.btn-replace{background:transparent;color:var(--cream);border:1.5px dashed rgba(255,246,228,.34);box-shadow:none;padding:11px 15px;font-size:13.5px;border-radius:14px;min-height:46px;}
+.btn-replace:hover{background:rgba(255,107,87,.13);border-color:rgba(255,143,126,.75);color:#ffd9d2;transform:translateY(-1px);}
+.btn-replace .cost{display:inline-flex;align-items:center;padding:4px 8px;border-radius:8px;background:rgba(255,107,87,.2);color:#ffb4a8;font-size:12px;font-weight:900;line-height:1;white-space:nowrap;margin-left:2px;}
+.replace-hint{margin:0;font-size:12px;line-height:1.45;color:#8fa69a;max-width:430px;flex:1;min-width:180px;}
+
+/* ---- ACTIVE ROUND ---- */
+.active-screen{display:flex;flex-direction:column;flex:1;animation:fadeUp .35s ease both;}
+.active-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}
+.active-main{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:16px;flex:1;align-items:stretch;}
+.active-word-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 28px 22px;border-radius:26px;border:2px solid var(--ink);background:var(--card-bg);color:var(--ink);box-shadow:0 8px 0 var(--shadow),0 20px 34px rgba(0,0,0,.22);overflow:hidden;isolation:isolate;min-height:300px;}
+.active-word-card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--tier);}
+.active-word-card::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-120px;bottom:-130px;background:var(--tier);opacity:.2;z-index:-1;}
+.active-word-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.active-word{display:flex;align-items:center;justify-content:center;text-align:center;flex:1;font-weight:900;line-height:.98;letter-spacing:-.02em;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%;text-wrap:balance;padding:10px 0;font-size:clamp(40px,5.2vw,78px);}
+.active-word.len-m{font-size:clamp(32px,4.2vw,58px);}
+.active-word.len-l{font-size:clamp(26px,3.4vw,46px);line-height:1.04;}
+.active-word.len-xl{font-size:clamp(21px,2.7vw,34px);line-height:1.1;}
+.active-word-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#4e6258;border-top:1.5px dashed rgba(16,32,28,.18);padding-top:14px;}
+.active-word-foot span{display:inline-flex;align-items:center;gap:6px;}
+.active-word-foot svg{width:15px;height:15px;flex:0 0 auto;}
+.timer-panel{--timer-color:var(--lime);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:26px;background:rgba(6,18,14,.44);border:1px solid rgba(255,246,228,.1);padding:22px 12px;position:relative;overflow:hidden;min-height:300px;}
+.timer-panel.is-mid{--timer-color:var(--amber);}
+.timer-panel.is-low{--timer-color:var(--coral);}
+.timer-ring-wrap{position:relative;width:172px;height:172px;display:grid;place-items:center;flex:0 0 auto;}
+.timer-ring{width:172px;height:172px;transform:rotate(-90deg);display:block;}
+.timer-ring circle{fill:none;stroke-width:11;}
+.timer-ring .track{stroke:rgba(255,246,228,.1);}
+.timer-ring .progress{stroke:var(--timer-color);stroke-linecap:round;transition:stroke .3s ease;}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--cream);}
+.timer-num.is-low{animation:pulseSoft 1s ease-in-out infinite;color:var(--timer-color);}
+.timer-num--inf{font-size:72px;letter-spacing:0;color:var(--timer-color);padding-bottom:4px;}
+.timer-copy{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;}
+.timer-caption{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#94aa9e;line-height:1;}
+.timer-total{font-size:12px;color:#8fa69a;font-weight:600;line-height:1.25;}
+.timer-panel.is-low .timer-caption{color:#ff9c8d;}
+.active-actions{display:flex;gap:12px;margin-top:16px;}
+.active-actions .btn-success{flex:1.45;background:var(--lime);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 var(--shadow),0 12px 22px rgba(0,0,0,.22);font-size:19px;}
+.active-actions .btn-success:hover{background:var(--lime-bright);transform:translateY(-2px);box-shadow:0 7px 0 var(--shadow);}
+.active-actions .btn-success:active{transform:translateY(3px);box-shadow:0 2px 0 var(--shadow);}
+.active-actions .btn-success b{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:30px;padding:0 8px;border-radius:10px;background:rgba(16,32,28,.14);font-size:15px;font-weight:900;}
+.active-actions .btn-skip{flex:1;background:transparent;color:#d2dfd6;border-color:rgba(255,246,228,.24);font-size:16px;}
+.active-actions .btn-skip:hover{background:rgba(255,246,228,.08);border-color:rgba(255,246,228,.42);}
+.active-note{margin:13px 0 0;text-align:center;font-size:12px;color:#859c90;line-height:1.4;}
+
+/* ---- RESULT ---- */
+.result-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:fadeUp .35s ease both;padding:6px 0;}
+.result-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;line-height:1;border:1.5px solid transparent;}
+.result--success .result-badge{background:var(--lime);color:var(--ink);border-color:var(--ink);box-shadow:0 4px 0 rgba(4,14,11,.45);}
+.result--fail .result-badge{background:rgba(255,107,87,.16);color:#ffb1a4;border-color:rgba(255,107,87,.45);}
+.result-word{margin:20px 0 4px;font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1.03;letter-spacing:-.03em;max-width:780px;overflow-wrap:anywhere;text-wrap:balance;}
+.result-word:focus{outline:none;}
+.result-sub{margin:0;font-size:14px;color:#9fb4a9;font-weight:600;}
+.result-calc{width:min(100%,450px);margin:24px 0 0;padding:6px 18px;border-radius:20px;background:rgba(6,18,14,.4);border:1px solid rgba(255,246,228,.11);text-align:left;}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px dashed rgba(255,246,228,.13);font-size:14px;color:#c0d2c8;font-weight:600;}
+.calc-row strong{font-weight:900;color:var(--cream);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.calc-row strong.pos{color:var(--lime);}
+.calc-row strong.neg{color:#ff9787;}
+.calc-row.total{border-bottom:0;padding:13px 2px;font-size:15px;color:var(--cream);font-weight:800;}
+.calc-row.total strong{font-size:24px;letter-spacing:-.02em;}
+.result-score-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,246,228,.07);border:1px solid rgba(255,246,228,.12);font-size:13px;font-weight:700;color:#c8d9cf;line-height:1.1;margin:14px 0 22px;}
+.result-score-chip b{color:var(--lime);font-size:16px;font-weight:900;}
+.result-score-chip.is-negative b{color:#ff9787;}
+
+/* ============ TOAST & MODALS ============ */
+.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:14px;background:var(--cream);color:var(--ink);font-size:14px;font-weight:800;line-height:1.25;box-shadow:0 6px 0 rgba(4,14,11,.55),0 16px 30px rgba(0,0,0,.3);transition:opacity .22s ease,transform .22s ease;max-width:calc(100vw - 32px);text-align:center;border:2px solid var(--ink);}
+.toast.is-show{opacity:1;transform:translate(-50%,0);}
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(4,12,9,.72);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .2s ease;}
+.modal-backdrop.is-open{opacity:1;}
+.modal{width:min(100%,520px);max-height:calc(100vh - 40px);overflow:auto;background:var(--cream);color:var(--ink);border-radius:26px;padding:26px 26px 22px;box-shadow:0 30px 70px rgba(0,0,0,.5);border:2px solid var(--ink);transform:translateY(14px) scale(.97);transition:transform .22s cubic-bezier(.2,.9,.3,1.1);position:relative;}
+.modal-backdrop.is-open .modal{transform:none;}
+.modal--wide{width:min(100%,600px);}
+.modal h2{margin:0 0 8px;font-size:26px;line-height:1.08;letter-spacing:-.03em;font-weight:900;padding-right:36px;}
+.modal p{margin:0 0 12px;color:#54675e;font-size:14.5px;line-height:1.55;}
+.modal-close{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:12px;border:1.5px solid #d9cfbc;background:#fff;color:var(--ink);display:grid;place-items:center;padding:0;transition:background .15s;}
+.modal-close:hover{background:#f0e8d8;}
+.modal-close svg{width:16px;height:16px;}
+.modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px;}
+.modal .btn{padding:13px 18px;font-size:15px;min-height:48px;flex:0 1 auto;white-space:normal;}
+.modal .btn-ghost{color:var(--ink);border-color:#d3c8b4;background:#fff;}
+.modal .btn-ghost:hover{background:#f4ede0;border-color:#bdb19d;}
+.rules-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px;counter-reset:rule;}
+.rules-list li{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.5;color:#40544a;}
+.rules-list li::before{counter-increment:rule;content:counter(rule);flex:0 0 26px;width:26px;height:26px;border-radius:9px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:12.5px;line-height:1;margin-top:1px;}
+.rules-list b{color:var(--ink);}
+.rules-scores{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+.score-tag{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;border:1.5px solid rgba(16,32,28,.16);}
+.score-tag.easy{background:#dff7ad;}
+.score-tag.medium{background:#ffe3a3;}
+.score-tag.hard{background:#ffc9bf;}
+
+/* ============ FINAL ============ */
+.final-shell{width:100%;max-width:1100px;margin:0 auto;padding:22px 32px 50px;flex:1;display:flex;flex-direction:column;}
+.final-hero{text-align:center;padding:14px 0 4px;animation:fadeUp .4s ease both;}
+.final-hero h1{margin:16px 0 10px;font-size:clamp(38px,5.2vw,68px);line-height:1;letter-spacing:-.04em;font-weight:900;overflow-wrap:anywhere;}
+.final-hero h1:focus{outline:none;}
+.final-hero h1 .accent{color:var(--lime);}
+.final-hero p{margin:0 auto;max-width:600px;color:#b2c6bb;font-size:16px;line-height:1.5;}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,18px);margin:32px auto 24px;width:100%;max-width:760px;animation:fadeUp .45s .08s ease both;}
+.podium-place{flex:0 1 220px;min-width:0;display:flex;flex-direction:column;align-items:center;}
+.podium-card{width:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:20px 12px 16px;text-align:center;box-shadow:0 8px 0 var(--shadow),0 20px 32px rgba(0,0,0,.24);}
+.podium-place.place-1 .podium-card{background:#f3ffd9;padding-top:26px;min-height:222px;}
+.podium-place.place-2 .podium-card{background:#e6f7ff;min-height:190px;padding-top:22px;}
+.podium-place.place-3 .podium-card{background:#fff0d6;min-height:174px;padding-top:22px;}
+.podium-medal{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-4deg);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font-size:18px;font-weight:900;line-height:1;box-shadow:0 3px 0 rgba(4,14,11,.45);background:var(--medal,#ffd25a);}
+.podium-place.place-1 .podium-medal{width:44px;height:44px;top:-21px;font-size:20px;--medal:#ffe066;}
+.podium-place.place-2 .podium-medal{--medal:#d7e4ea;}
+.podium-place.place-3 .podium-medal{--medal:#f2b27a;}
+.podium-avatar{width:58px;height:58px;font-size:22px;border-width:2px;box-shadow:0 4px 0 rgba(4,14,11,.22);}
+.podium-place.place-1 .podium-avatar{width:68px;height:68px;font-size:26px;}
+.podium-name{font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%;}
+.podium-place.place-1 .podium-name{font-size:20px;}
+.podium-score{display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:17px;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;}
+.podium-score small{font-size:10.5px;font-weight:700;color:#b8cbbf;letter-spacing:0;}
+.podium-stats{font-size:11.5px;line-height:1.3;color:#667970;font-weight:700;text-align:center;}
+.final-rest{width:100%;max-width:680px;margin:0 auto 24px;display:grid;gap:7px;animation:fadeUp .45s .15s ease both;}
+.final-row{display:flex;align-items:center;gap:11px;padding:9px 13px;border-radius:15px;background:rgba(255,246,228,.055);border:1px solid rgba(255,246,228,.1);min-width:0;}
+.final-row .place{flex:0 0 24px;font-size:13px;font-weight:900;color:#95aca0;text-align:center;font-variant-numeric:tabular-nums;}
+.final-row .avatar{width:34px;height:34px;font-size:13px;}
+.final-name{flex:1;min-width:0;font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.final-stats{font-size:11.5px;color:#8fa69a;font-weight:600;white-space:nowrap;}
+.final-score{min-width:44px;text-align:right;font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--lime);}
+.final-score.neg{color:#ff9787;}
+.final-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;animation:fadeUp .45s .22s ease both;}
+.final-actions .btn{min-width:220px;flex:0 1 auto;}
+.final-note{margin:18px 0 0;text-align:center;font-size:12px;color:#81988c;line-height:1.45;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1120px){
+  .hero-art{display:none;}
+  .hero h1{max-width:640px;}
+}
+@media (max-width:980px){
+  .game-layout{grid-template-columns:1fr;gap:14px;}
+  .scoreboard{position:static;padding:10px 10px 9px;border-radius:20px;}
+  .score-head{padding:2px 5px 8px;}
+  .score-list{display:flex;gap:6px;overflow-x:auto;padding:1px 2px 3px;scrollbar-width:thin;}
+  .score-row{flex:0 0 auto;min-width:136px;padding:6px 10px 6px 6px;background:rgba(255,246,228,.04);border-color:rgba(255,246,228,.07);gap:8px;}
+  .score-row .avatar{width:28px;height:28px;font-size:11px;}
+  .score-name{font-size:13px;}
+  .score-role{display:none;}
+  .score-value{font-size:17px;min-width:18px;}
+  .score-foot{display:none;}
+  .arena{min-height:560px;}
+}
+@media (max-width:900px){
+  .setup-shell{padding-top:20px;}
+  .setup-grid{grid-template-columns:1fr;gap:28px;max-width:640px;margin:0 auto;}
+  .hero{padding-top:4px;}
+  .hero h1{font-size:clamp(50px,10.5vw,80px);max-width:620px;margin:18px 0 18px;}
+  .hero-lede{max-width:600px;margin-bottom:22px;}
+  .steps{max-width:600px;}
+  .setup-panel{max-width:100%;}
+}
+@media (max-width:760px){
+  .topbar{padding:16px 18px 0;}
+  .setup-shell{padding:18px 18px 40px;}
+  .game-shell{padding:14px 16px 30px;}
+  .final-shell{padding:14px 18px 40px;}
+  .arena{padding:20px 16px;border-radius:24px;min-height:0;}
+  .offer-head{flex-direction:column;gap:12px;margin-bottom:14px;}
+  .offer-score{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;text-align:left;}
+  .offer-score span{margin:0;}
+  .offer-score strong{font-size:20px;}
+  .offer-head h2{font-size:clamp(28px,7.5vw,38px);}
+  .offer-head p{font-size:13.5px;}
+  .cards{grid-template-columns:1fr;gap:10px;margin-bottom:14px;}
+  .word-card{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"top top" "word arrow";align-items:center;gap:9px 12px;min-height:0;padding:17px 15px 14px;border-radius:20px;box-shadow:0 6px 0 var(--shadow),0 12px 20px rgba(0,0,0,.18);animation-duration:.34s;}
+  .word-card::before{height:6px;}
+  .word-card::after{width:110px;height:110px;right:-44px;top:-40px;}
+  .word-card:nth-child(2),.word-card:nth-child(3){animation-delay:.05s;}
+  .word-card:hover,.word-card:nth-child(2):hover{transform:translateY(-3px);}
+  .card-top{grid-area:top;}
+  .card-word{grid-area:word;font-size:clamp(24px,6.8vw,34px)!important;line-height:1.04;padding:2px 0;}
+  .card-word.len-xl{font-size:clamp(19px,5.2vw,26px)!important;}
+  .card-cta{grid-area:arrow;width:44px;height:44px;padding:0;border-radius:50%;justify-content:center;background:var(--ink);color:var(--cream);}
+  .card-cta span{display:none;}
+  .word-card:hover .card-cta{background:var(--ink);color:var(--cream);}
+  .replace-row{gap:8px 12px;}
+  .btn-replace{width:100%;}
+  .replace-hint{max-width:none;font-size:12px;text-align:center;flex-basis:100%;}
+  .active-main{grid-template-columns:1fr;gap:11px;}
+  .timer-panel{order:-1;flex-direction:row;justify-content:center;gap:13px;min-height:0;padding:10px 14px;border-radius:20px;}
+  .timer-ring-wrap,.timer-ring{width:84px;height:84px;}
+  .timer-num{font-size:24px;}
+  .timer-num--inf{font-size:38px;}
+  .timer-copy{align-items:flex-start;text-align:left;gap:4px;}
+  .timer-caption{font-size:12px;letter-spacing:.11em;}
+  .timer-total{font-size:12px;}
+  .active-word-card{min-height:230px;padding:22px 18px 16px;border-radius:22px;}
+  .active-word{font-size:clamp(34px,9vw,54px);}
+  .active-word.len-m{font-size:clamp(26px,7vw,40px);}
+  .active-word.len-l{font-size:clamp(22px,5.8vw,34px);}
+  .active-word.len-xl{font-size:clamp(18px,4.8vw,27px);}
+  .active-actions{gap:9px;margin-top:11px;}
+  .active-actions .btn{padding-left:12px;padding-right:12px;font-size:16px;min-height:54px;border-radius:16px;}
+  .active-actions .btn-success{font-size:17px;}
+  .active-actions .btn-skip{font-size:14.5px;flex:.85;}
+  .active-note{font-size:11.5px;margin-top:10px;}
+  .intro-avatar{width:92px;height:92px;font-size:36px;margin:18px 0 16px;}
+  .intro-screen h2{font-size:clamp(32px,9vw,44px);}
+  .intro-text{font-size:14.5px;}
+  .intro-pills{margin:16px 0 22px;}
+  .result-word{font-size:clamp(30px,8vw,48px);}
+  .result-calc{margin-top:18px;padding:4px 14px;}
+  .calc-row{font-size:13.5px;padding:11px 2px;}
+  .calc-row.total strong{font-size:22px;}
+  .result-score-chip{margin:12px 0 18px;}
+  .final-hero h1{font-size:clamp(34px,8vw,52px);}
+  .final-hero p{font-size:14.5px;}
+  .podium{gap:8px;margin:28px auto 20px;}
+  .podium-card{padding:18px 8px 13px;border-radius:18px;gap:7px;}
+  .podium-place.place-1 .podium-card{min-height:196px;padding-top:24px;}
+  .podium-place.place-2 .podium-card{min-height:172px;padding-top:20px;}
+  .podium-place.place-3 .podium-card{min-height:158px;padding-top:20px;}
+  .podium-avatar{width:48px;height:48px;font-size:19px;}
+  .podium-place.place-1 .podium-avatar{width:56px;height:56px;font-size:22px;}
+  .podium-name{font-size:15px;}
+  .podium-place.place-1 .podium-name{font-size:17px;}
+  .podium-score{font-size:14.5px;padding:5px 9px;gap:3px;}
+  .podium-score small{font-size:9.5px;}
+  .podium-stats{font-size:10.5px;}
+  .final-actions .btn{flex:1 1 100%;min-width:0;}
+  .final-stats{display:none;}
+}
+@media (max-width:560px){
+  .topbar{gap:10px;}
+  .brand{font-size:17px;gap:9px;}
+  .brand-mark{width:38px;height:38px;font-size:22px;border-radius:13px;}
+  .icon-btn{width:40px;height:40px;border-radius:13px;}
+  .topbar .btn{padding:10px 12px;font-size:13px;min-height:40px;gap:6px;border-radius:13px;}
+  .topbar .btn svg{width:15px;height:15px;}
+  .hero h1{font-size:clamp(44px,13.5vw,64px);margin:16px 0 16px;}
+  .hero-lede{font-size:15px;margin-bottom:18px;}
+  .step{padding:10px 12px;gap:11px;}
+  .step-body strong{font-size:14.5px;}
+  .step-body span{font-size:12.5px;}
+  .setup-panel{padding:24px 16px 18px;border-radius:24px;}
+  .setup-panel::before{height:7px;}
+  .panel-badge{display:none;}
+  .panel-head{margin-bottom:15px;}
+  .theme-grid{grid-template-columns:1fr;}
+  .theme-tile{min-height:52px;padding-top:8px;padding-bottom:8px;}
+  .theme-tile[data-cat="random"]{grid-column:auto;}
+  .field-label{font-size:11px;}
+  .field-row{gap:9px;}
+  .seg-btn{font-size:13px;padding:9px 2px;}
+  .seg-btn--inf{font-size:17px;}
+  .add-row .btn{padding:0 13px;font-size:14px;}
+  .text-input{font-size:15px;padding:0 12px;}
+  .modal{padding:22px 18px 18px;border-radius:22px;}
+  .modal h2{font-size:23px;}
+  .modal-actions{gap:8px;}
+  .modal .btn{flex:1 1 100%;}
+  .scoreboard{padding:9px 9px 8px;border-radius:18px;}
+  .score-row{min-width:124px;padding:5px 9px 5px 5px;}
+  .score-name{font-size:12.5px;}
+  .score-value{font-size:16px;}
+  .turn-kicker{font-size:10.5px;padding:6px 11px;}
+  .pill{font-size:12px;padding:7px 11px;}
+  .cards{gap:8px;}
+  .word-card{padding:15px 13px 12px;gap:7px 10px;}
+  .podium{gap:6px;}
+  .podium-card{padding-left:5px;padding-right:5px;border-radius:16px;box-shadow:0 6px 0 var(--shadow),0 12px 20px rgba(0,0,0,.2);}
+  .podium-place.place-1 .podium-card{min-height:186px;}
+  .podium-place.place-2 .podium-card{min-height:166px;}
+  .podium-place.place-3 .podium-card{min-height:152px;}
+  .podium-medal{width:34px;height:34px;font-size:16px;top:-15px;}
+  .podium-place.place-1 .podium-medal{width:38px;height:38px;top:-18px;font-size:17px;}
+  .podium-avatar{width:44px;height:44px;font-size:17px;}
+  .podium-place.place-1 .podium-avatar{width:50px;height:50px;font-size:20px;}
+  .podium-name{font-size:13.5px;line-height:1.1;}
+  .podium-place.place-1 .podium-name{font-size:15px;}
+  .podium-score{font-size:13px;padding:5px 7px;gap:2px;}
+  .podium-score small{display:none;}
+  .podium-stats{font-size:9.5px;}
+  .final-row{padding:8px 10px;gap:8px;}
+  .final-row .place{flex-basis:18px;font-size:12px;}
+  .final-row .avatar{width:30px;height:30px;font-size:11px;}
+  .final-name{font-size:13.5px;}
+  .final-score{font-size:16px;min-width:36px;}
+  .toast{bottom:16px;font-size:13px;padding:11px 15px;}
+}
+@media (max-width:430px){
+  .brand-text{display:none;}
+  .field-row{grid-template-columns:1fr;gap:0;}
+  .field-row .field{margin-bottom:15px;}
+  .active-actions{flex-wrap:wrap;}
+  .active-actions .btn-success{flex:1 1 100%;}
+  .active-actions .btn-skip{flex:1 1 100%;min-height:48px;}
+  .podium{flex-wrap:nowrap;}
+  .podium-place{flex:1 1 0;}
+  .final-row .final-stats{display:none;}
+}
+@media (max-width:350px){
+  .podium-stats{display:none;}
+  .podium-card{padding-left:3px;padding-right:3px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  .orb{animation:none;}
+}
+</style>
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true">
+  <span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span>
+</div>
+<canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+<div id="screen" class="screen"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<script>
+"use strict";
+/* ============ ДАННЫЕ ============ */
+const CATEGORY_ORDER = ["anime", "alcohol", "adult", "newyear", "random"];
+const CATEGORIES = {
+  anime:   { name: "Аниме", emoji: "🍥", desc: "Наруто, вайфу и опенинги" },
+  alcohol: { name: "Алкоголь", emoji: "🍸", desc: "Коктейли и бренды" },
+  adult:   { name: "18+", emoji: "😏", desc: "Пошло и смешно", age: true },
+  newyear: { name: "Новый год", emoji: "🎄", desc: "Ёлка, оливье, куранты" },
+  random:  { name: "Случайные слова", emoji: "🎲", desc: "Всё подряд без темы" }
+};
+
+const DIFFICULTIES = {
+  easy:   { name: "Легко",  short: "Легко",  points: 1, label: "лёгкое слово" },
+  medium: { name: "Средне", short: "Средне", points: 2, label: "среднее слово" },
+  hard:   { name: "Сложно", short: "Сложно", points: 3, label: "сложное слово" }
+};
+const DIFF_ORDER = ["easy", "medium", "hard"];
+
+const WORDS = {
+  anime: {
+    easy: [
+      "Наруто", "Пикачу", "Покемон", "Сейлор Мун", "Тоторо", "Драконий жемчуг",
+      "Ван-Пис", "Атака титанов", "Тетрадь смерти", "Магическая битва",
+      "Клинок, рассекающий демонов", "Человек-бензопила", "Семья шпиона",
+      "Унесённые призраками", "Моя геройская академия", "Косплей",
+      "Гоку", "Луффи", "Сакура", "Какаши", "Отаку", "Манга", "Аниме", "Рамен"
+    ],
+    medium: [
+      "Саске Учиха", "Итачи Учиха", "Леви Аккерман", "Эрен Йегер", "Микаса Аккерман",
+      "Танджиро Камадо", "Незуко Камадо", "Годжо Сатору", "Итадори Юдзи", "Зоро",
+      "Нами", "Вегета", "Код Гиас", "Блич", "Токийский гуль", "Ванпанчмен",
+      "Сайтама", "Аниме-опенинг", "Аниме-конвент", "Вайфу", "Чиби", "Сэмпай",
+      "Онигири", "Фансервис"
+    ],
+    hard: [
+      "Шаринган", "Мангекё Шаринган", "Чакра", "Расенган", "Расенсюрикен",
+      "Теневой клон", "Девятихвостый лис", "Акацуки", "Синоби",
+      "Деревня Скрытого Листа", "Дыхание солнца", "Клинок Ничирин", "Разведкорпус",
+      "Титан-основатель", "Проклятая энергия", "Расширение территории",
+      "Король пиратов", "Дьявольский плод", "Исекай", "Сёнэн", "Цундэрэ",
+      "Сёдзё", "Эндинг", "Сюрикен"
+    ]
+  },
+  alcohol: {
+    easy: [
+      "Пиво", "Вино", "Шампанское", "Водка", "Виски", "Коктейль", "Мартини",
+      "Мохито", "Текила", "Бокал", "Бутылка", "Штопор", "Пробка", "Бармен", "Бар",
+      "Похмелье", "Рюмка", "Стакан", "Лёд", "Лайм", "Соломинка", "Пивной живот",
+      "Сушняк", "Барная стойка"
+    ],
+    medium: [
+      "Тост", "Маргарита", "Кровавая Мэри", "Куба Либре", "Лонг-Айленд",
+      "Апероль шприц", "Виски со льдом", "Сухое вино", "Крафтовое пиво",
+      "Пивная кружка", "Дегустация", "Винный погреб", "Виноградник", "Сомелье",
+      "«Ещё по одной»", "Счёт из бара", "Бармен жонглирует шейкером", "Пивная пена",
+      "Шейкер", "Стопка", "Барный стул", "Пьяная компания", "Пятница после работы",
+      "Открыть вторую бутылку"
+    ],
+    hard: [
+      "Абсент", "Самогон", "Граппа", "Кальвадос", "Бурбон", "Вермут", "Пунш",
+      "Глинтвейн", "Саке", "Ракия", "Утреннее «больше никогда»", "Бар закрывается",
+      "Дегустационный сет", "Пивной тур", "Выпить на брудершафт",
+      "Заказать самый дорогой коктейль", "Уснуть в баре", "Пить из горла",
+      "Проснуться в чужом городе", "Позвонить бывшему в три ночи",
+      "Спорить с барменом", "Разбить бутылку", "Опоздать на работу после вечеринки",
+      "Бармен наливает бесплатно"
+    ]
+  },
+  adult: {
+    easy: [
+      "Поцелуй", "Секс", "Презерватив", "Стриптиз", "Кружевное бельё", "Наручники",
+      "Свидание", "Флирт", "Кровать", "Раздеться", "Голышом", "Костюм медсестры",
+      "Стрип-клуб", "Романтический ужин", "Французский поцелуй", "Страстный взгляд",
+      "Сиськи", "Жопа", "Член", "Попа", "Грудь", "Лифчик", "Трусики", "Стринги"
+    ],
+    medium: [
+      "Засос", "Эрекция", "Возбуждение", "Интим-магазин", "Ролевые игры",
+      "Медовый месяц", "Первая брачная ночь", "Тайный любовник", "Измена",
+      "Свидание вслепую", "Пикантное фото", "Флирт в переписке", "Бывший парень",
+      "Эротический массаж", "Секс по дружбе", "Обжиматься на заднем ряду",
+      "Утренний побег из квартиры", "Грязные танцы", "Шлёпнуть по попе",
+      "Снять лифчик", "Подглядывать в замочную скважину", "Соседка в халате",
+      "Пьяный флирт", "Пошлые шутки"
+    ],
+    hard: [
+      "Вибратор", "БДСМ", "Оргазм", "Фетиш", "Камасутра", "Секс втроём",
+      "Секс по телефону", "Секс-символ", "Постельная сцена", "Любовный треугольник",
+      "Секс на расстоянии", "Секс после ссоры", "Кричать имя бывшего",
+      "Неловкий момент после секса", "Интимная стрижка", "Секс в машине",
+      "Секс на пляже", "Стриптиз на столе", "Секс-игрушка", "Плётка",
+      "Сорвать одежду", "Секс на первом свидании", "Поймать на измене",
+      "Секс в примерочной"
+    ]
+  },
+  newyear: {
+    easy: [
+      "Ёлка", "Дед Мороз", "Снегурочка", "Подарок", "Оливье", "Мандарины", "Снежинка",
+      "Гирлянда", "Куранты", "Салют", "Хлопушка", "Мишура", "Снеговик", "Конфетти",
+      "Новый год", "Снег", "Хоровод", "Варежки", "Шарф", "Каток", "Пряники",
+      "Серпантин", "Мороз", "Ёлочная игрушка"
+    ],
+    medium: [
+      "Письмо Деду Морозу", "Бой курантов", "Список желаний", "Новогодний корпоратив",
+      "Утренник", "Костюм снежинки", "Катание на санках", "Снежная горка",
+      "Оленья упряжка", "Обратный отсчёт", "Фейерверк", "Тайный Санта",
+      "Бенгальские огни", "«Ирония судьбы»", "«Один дома»", "«Чародеи»",
+      "Гололёд", "Сугробы", "Новогодняя ярмарка", "Поздравление президента",
+      "Катание на «ватрушке»", "Семейное фото у ёлки", "Ёлка в Кремле",
+      "Очередь за подарками"
+    ],
+    hard: [
+      "Желание под бой курантов", "Новый год в тропиках", "Оливье на завтрак",
+      "Пробка от шампанского", "Селёдка под шубой", "Распродажа 31 декабря",
+      "Очередь в кассу 31 декабря", "Костюм зайчика на утреннике",
+      "Вызвать Деда Мороза на дом", "Танец снежинок", "Стихотворение Деду Морозу",
+      "Старый Новый год", "Китайский Новый год", "Начать новую жизнь с 1 января",
+      "Записка с желанием в шампанском", "Новогодний марафон фильмов",
+      "Пробка попала в люстру", "Оливье в тазике", "Выбросить ёлку в феврале",
+      "Досмотреть поздравление президента", "Одеть кота в костюм Деда Мороза",
+      "Снег выпал в мае", "Ёлка упала", "Гость уснул за столом"
+    ]
+  },
+  random: {
+    easy: [
+      "Зонт", "Кот", "Телефон", "Лестница", "Зубная щётка", "Часы", "Мяч", "Дождь",
+      "Сон", "Смех", "Зеркало", "Мороженое", "Велосипед", "Пылесос", "Подушка",
+      "Лифт", "Солнце", "Луна", "Крокодил", "Жираф", "Пингвин", "Обезьяна",
+      "Кактус", "Гриб"
+    ],
+    medium: [
+      "Очередь", "Будильник", "Зарядка", "Пятница", "Опоздание", "Переезд", "Ремонт",
+      "Собеседование", "Парашют", "Караоке", "Пикник", "Фокусник",
+      "Сосед с перфоратором", "Пробежка за автобусом", "Потерять ключи",
+      "Забыть пароль", "Пират", "Робот", "Пожарный", "Врач", "Учитель", "Супермен",
+      "Дракон", "Йога"
+    ],
+    hard: [
+      "Утро понедельника", "Пробки в пятницу вечером", "Дедлайн", "Ипотека",
+      "Очередь в поликлинике", "Пропал интернет", "Телефон сел в самый нужный момент",
+      "Опоздать на самолёт", "Первый день в спортзале", "Мысли вслух", "Чувство долга",
+      "Смотреть сериал всю ночь", "Доставка еды опоздала", "Сдать экзамен без подготовки",
+      "Найти деньги в старой куртке", "Сделать вид, что не заметил",
+      "Забыть, зачем пришёл", "Уронить телефон в унитаз", "Сгореть на солнце",
+      "Притвориться, что понял шутку", "Смеяться не в тот момент",
+      "Вспомнить имя нового знакомого", "Сделать селфи на фоне заката",
+      "Уснуть в кино"
+    ]
+  }
+};
+/* ============ УТИЛИТЫ ============ */
+const PLAYER_COLORS = ["#c8f560","#ffc24b","#ff8fd4","#6fd7ff","#ff8a72","#b49bff","#8ee6b0","#ffe066","#f6a5c0","#8fd3c7","#ffb38a","#d3b8ff"];
+const TIMER_RADIUS = 72;
+const TIMER_CIRC = 2 * Math.PI * TIMER_RADIUS;
+const MAX_PLAYERS = 12;
+
+const ICONS = {
+  arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+  close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  refresh: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.1"/><path d="M20 4v7h-7"/></svg>',
+  soundOn: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.4a8 8 0 0 1 0 11.2"/></svg>',
+  soundOff: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  flag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h12l-2.5 4L17 13H5"/></svg>',
+  eyeOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c5 0 9 4.4 10 7a12.5 12.5 0 0 1-2.3 3.7M6.3 6.8A12.8 12.8 0 0 0 2 12c1 2.6 5 7 10 7a10.6 10.6 0 0 0 4.3-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  user: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.7-3.8 3.7-6 7.5-6s6.8 2.2 7.5 6"/></svg>',
+  clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  hand: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5a1.5 1.5 0 0 1 3 0v5.5"/><path d="M14 10.5V6.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0v2.7c0 4-2.7 6.8-6.6 6.8h-1.2c-2.2 0-3.8-.9-5.1-2.7L4 14.2a1.6 1.6 0 0 1 2.5-2L8 13.7"/></svg>'
+};
+
+const prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function plural(n, forms) {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs > 10 && abs < 20) return forms[2];
+  if (last === 1) return forms[0];
+  if (last >= 2 && last <= 4) return forms[1];
+  return forms[2];
+}
+function pointsCount(n) { return `${n} ${plural(n, ["балл", "балла", "баллов"])}`; }
+function signed(n) { return n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0"; }
+function scoreDeltaText(n) { return n > 0 ? `+${n}` : n < 0 ? `−${Math.abs(n)}` : "0"; }
+function displayScore(n) { return n < 0 ? `−${Math.abs(n)}` : String(n); }
+function wordLenClass(word) {
+  const len = Array.from(word).length;
+  if (len > 24) return "len-xl";
+  if (len > 16) return "len-l";
+  if (len > 9) return "len-m";
+  return "";
+}
+function firstLetter(name) {
+  const chars = Array.from(String(name).trim());
+  return chars.length ? chars[0].toLocaleUpperCase("ru-RU") : "?";
+}
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function avatarHTML(player, extraClass = "") {
+  const color = PLAYER_COLORS[player.colorIndex % PLAYER_COLORS.length];
+  return `<span class="avatar ${extraClass}" style="--player-color:${color}" aria-hidden="true">${esc(firstLetter(player.name))}</span>`;
+}
+
+/* ============ СОСТОЯНИЕ ============ */
+const state = {
+  screen: "setup",
+  soundOn: true,
+  participants: [],
+  nextPlayerId: 1,
+  colorCursor: 0,
+  settings: { categories: ["random"], rounds: 2, time: 60 },
+  // партия
+  roundsTotal: 2,
+  roundTime: 60,
+  selectedCategories: ["random"],
+  turnNumber: 1,
+  phase: "intro",
+  offer: null,
+  chosen: null,
+  turnPenalty: 0,
+  turnReplaces: 0,
+  result: null,
+  categoryBag: [],
+  lastCategory: null,
+  usedWords: {},
+  resolved: false,
+  lastReplaceAt: 0,
+  // таймер
+  timerRunning: false,
+  timerPaused: false,
+  timerEndAt: 0,
+  timerTotalMs: 60000,
+  timerRemainingMs: 60000,
+  timerRaf: 0,
+  lastTickSecond: null,
+  timerEls: null,
+  // модалки и финал
+  modal: null,
+  modalTrigger: null,
+  finalData: null
+};
+
+function currentPlayer() {
+  return state.participants[(state.turnNumber - 1) % state.participants.length];
+}
+function currentRound() {
+  return Math.floor((state.turnNumber - 1) / state.participants.length) + 1;
+}
+function isEndlessRounds() {
+  return state.roundsTotal === 0;
+}
+function hasTimer() {
+  return state.roundTime > 0;
+}
+function totalTurns() {
+  return isEndlessRounds() ? Infinity : state.roundsTotal * state.participants.length;
+}
+function isLastTurn() {
+  return state.turnNumber >= totalTurns();
+}
+function nextPlayer() {
+  return state.participants[state.turnNumber % state.participants.length];
+}
+
+/* ============ ЗВУК ============ */
+let audioCtx = null;
+function getAudio() {
+  if (!state.soundOn) return null;
+  try {
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    if (!audioCtx) audioCtx = new Ctor();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch (err) { return null; }
+}
+function tone(freq, dur, opts = {}) {
+  const ctx = getAudio();
+  if (!ctx) return;
+  try {
+    const { type = "sine", gain = 0.05, delay = 0, slideTo = null } = opts;
+    const t0 = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.04);
+  } catch (err) { /* звук не критичен */ }
+}
+const sounds = {
+  click() { tone(520, 0.06, { type: "triangle", gain: 0.035 }); },
+  add() { tone(660, 0.08, { type: "triangle", gain: 0.05 }); tone(880, 0.1, { type: "triangle", gain: 0.045, delay: 0.07 }); },
+  remove() { tone(420, 0.09, { type: "triangle", gain: 0.035, slideTo: 270 }); },
+  select() { tone(520, 0.07, { type: "triangle", gain: 0.05 }); tone(780, 0.12, { type: "triangle", gain: 0.055, delay: 0.06 }); },
+  replace() { tone(420, 0.1, { type: "sawtooth", gain: 0.028, slideTo: 230 }); tone(600, 0.12, { type: "triangle", gain: 0.04, delay: 0.1 }); },
+  tick() { tone(980, 0.045, { type: "square", gain: 0.02 }); },
+  urgent() { tone(1180, 0.07, { type: "square", gain: 0.038 }); },
+  success() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.24, { type: "triangle", gain: 0.062, delay: i * 0.085 })); },
+  fail() { tone(330, 0.22, { type: "sawtooth", gain: 0.03, slideTo: 190 }); tone(220, 0.32, { type: "triangle", gain: 0.05, delay: 0.16, slideTo: 130 }); },
+  timeout() { [0, 0.22, 0.44].forEach(d => tone(240, 0.18, { type: "square", gain: 0.032, delay: d, slideTo: 160 })); },
+  final() {
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.3, { type: "triangle", gain: 0.06, delay: i * 0.11 }));
+    [130.81, 196].forEach((f, i) => tone(f, 0.42, { type: "sine", gain: 0.05, delay: 0.6 + i * 0.08 }));
+  }
+};
+
+/* ============ КОНФЕТТИ ============ */
+const confetti = (() => {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  const COLORS = ["#c8f560", "#ff6b57", "#ffc24b", "#ff8fd4", "#6fd7ff", "#fff6e4", "#b49bff"];
+  let particles = [];
+  let raf = 0;
+  let active = false;
+  let lastT = 0;
+  let dpr = 1;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+    canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", () => { if (active) resize(); });
+
+  function burst(opts = {}) {
+    if (!ctx || prefersReducedMotion) return;
+    const { x = window.innerWidth / 2, y = window.innerHeight * 0.34, count = 70, spread = 1, power = 1, angle = -Math.PI / 2 } = opts;
+    resize();
+    for (let i = 0; i < count; i++) {
+      const a = angle + (Math.random() - 0.5) * Math.PI * 1.5 * spread;
+      const v = (5 + Math.random() * 8) * power;
+      particles.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2 * power,
+        w: 6 + Math.random() * 7, h: 9 + Math.random() * 10,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3, tilt: Math.random() * Math.PI,
+        life: 0, maxLife: 110 + Math.random() * 60,
+        shape: Math.random() < 0.22 ? "circle" : "rect"
+      });
+    }
+    if (particles.length > 360) particles.splice(0, particles.length - 360);
+    if (!active) { active = true; lastT = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function frame(t) {
+    const dt = Math.min(2.4, Math.max(0.5, (t - lastT) / 16.667));
+    lastT = t;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += dt;
+      p.vy += 0.17 * dt;
+      p.vx *= 0.992;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vr * dt;
+      const fade = Math.max(0, Math.min(1, (p.maxLife - p.life) / 25));
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = p.color;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (p.shape === "circle") {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.w * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const squish = Math.max(0.25, Math.abs(Math.cos(p.tilt + p.life * 0.1)));
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * squish);
+      }
+      ctx.restore();
+      if (p.life >= p.maxLife || p.y > window.innerHeight + 40) particles.splice(i, 1);
+    }
+    if (particles.length) {
+      raf = requestAnimationFrame(frame);
+    } else {
+      active = false;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+  }
+  function celebrate() {
+    burst({ x: window.innerWidth * 0.5, y: window.innerHeight * 0.32, count: 110, power: 1.15 });
+    setTimeout(() => burst({ x: window.innerWidth * 0.1, y: window.innerHeight * 0.6, count: 55, angle: -Math.PI / 3, power: 1.05 }), 140);
+    setTimeout(() => burst({ x: window.innerWidth * 0.9, y: window.innerHeight * 0.6, count: 55, angle: -Math.PI * 2 / 3, power: 1.05 }), 230);
+  }
+  function clear() {
+    particles = [];
+    if (active) cancelAnimationFrame(raf);
+    active = false;
+    if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+  return { burst, celebrate, clear };
+})();
+
+/* ============ ТОСТ ============ */
+let toastTimer = 0;
+function showToast(message) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("is-show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-show"), 2400);
+}
+
+/* ============ МОДАЛКИ ============ */
+function rulesModalHTML() {
+  return `<div class="modal-backdrop" data-action="backdrop-close">
+    <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="Закрыть">${ICONS.close}</button>
+      <h2 id="modalTitle">Как играть в «Крокодила»</h2>
+      <p>Один участник показывает слово, остальные угадывают. Задача — объяснить его жестами и мимикой.</p>
+      <ol class="rules-list">
+        <li><span><b>Выбери слово из трёх.</b> На ходе игроку предлагаются три карточки: лёгкая, средняя и сложная. Он выбирает одну.</span></li>
+        <li><span><b>Показывай жестами.</b> Мимика, позы и движения — можно всё, кроме слов, звуков-подсказок, букв и предметов.</span></li>
+        <li><span><b>Успей до таймера.</b> Когда слово назвали, нажми «Угадали!» — и баллы твои. Не успели или решили пропустить — за слово баллов нет.</span></li>
+        <li><span><b>Не нравится тройка?</b> Замени её на новую. Каждая замена списывает <b>1 балл</b> с твоего счёта — можно менять сколько угодно раз.</span></li>
+      </ol>
+      <div class="rules-scores" aria-label="Стоимость слов">
+        <span class="score-tag easy">Легко · +1</span>
+        <span class="score-tag medium">Средне · +2</span>
+        <span class="score-tag hard">Сложно · +3</span>
+        <span class="score-tag" style="background:#ffe1e6">Замена · −1</span>
+      </div>
+      <p style="margin-top:14px;font-size:13px">Каждый круг все участники показывают по одному слову. Когда круги закончатся — или когда вы нажмёте «Завершить», — игра подведёт итоги. В настройках можно сделать круги бесконечными и отключить таймер: тогда партия идёт, пока вам не надоест.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-dark btn-md" data-action="close-modal" data-autofocus>Понятно!</button></div>
+    </div>
+  </div>`;
+}
+function finishModalHTML() {
+  return `<div class="modal-backdrop" data-action="backdrop-close">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-action="close-modal" aria-label="Закрыть">${ICONS.close}</button>
+      <h2 id="modalTitle">Завершить игру?</h2>
+      <p>Партия остановится, а текущие баллы станут финальными. Если передумаешь, можно будет продолжить с того же места.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost btn-md" data-action="close-modal" data-autofocus>Продолжить игру</button>
+        <button type="button" class="btn btn-danger btn-md" data-action="confirm-finish">Показать итоги</button>
+      </div>
+    </div>
+  </div>`;
+}
+function openModal(kind) {
+  if (state.modal) return;
+  state.modal = kind;
+  state.modalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (state.phase === "active" && state.timerRunning) pauseTimer();
+  const root = document.getElementById("modalRoot");
+  root.innerHTML = kind === "rules" ? rulesModalHTML() : finishModalHTML();
+  document.body.style.overflow = "hidden";
+  const backdrop = root.querySelector(".modal-backdrop");
+  requestAnimationFrame(() => {
+    if (!backdrop) return;
+    backdrop.classList.add("is-open");
+    const focusEl = backdrop.querySelector("[data-autofocus]") || backdrop.querySelector(".modal-close") || backdrop.querySelector("button");
+    if (focusEl) focusEl.focus({ preventScroll: true });
+  });
+  sounds.click();
+}
+function closeModal(opts = {}) {
+  if (!state.modal) return;
+  const root = document.getElementById("modalRoot");
+  const backdrop = root.querySelector(".modal-backdrop");
+  const wasGame = state.screen === "game";
+  state.modal = null;
+  if (backdrop) backdrop.classList.remove("is-open");
+  window.setTimeout(() => {
+    if (!state.modal) root.innerHTML = "";
+    if (!state.modal) document.body.style.overflow = "";
+  }, 190);
+  if (!opts.noResume && wasGame && state.phase === "active" && state.timerPaused) resumeTimer();
+  const trigger = state.modalTrigger;
+  state.modalTrigger = null;
+  if (trigger && document.contains(trigger)) {
+    try { trigger.focus({ preventScroll: true }); } catch (err) {}
+  }
+}
+
+/* ============ ТОПБАР ============ */
+function soundButtonHTML() {
+  const label = state.soundOn ? "Выключить звук" : "Включить звук";
+  return `<button type="button" class="icon-btn${state.soundOn ? "" : " is-off"}" data-action="toggle-sound" aria-label="${label}" title="${label}" aria-pressed="${state.soundOn}">${state.soundOn ? ICONS.soundOn : ICONS.soundOff}</button>`;
+}
+function topbarHTML(variant = "setup") {
+  const rulesIconBtn = `<button type="button" class="icon-btn" data-action="open-rules" aria-label="Как играть" title="Как играть">?</button>`;
+  let actions = "";
+  if (variant === "game") {
+    actions = `<button type="button" class="btn btn-ghost btn-md" data-action="open-finish" title="Завершить игру и показать итоги">${ICONS.flag}<span>Завершить</span></button>${rulesIconBtn}${soundButtonHTML()}`;
+  } else if (variant === "final") {
+    actions = `${rulesIconBtn}${soundButtonHTML()}`;
+  } else {
+    actions = `<button type="button" class="btn btn-ghost btn-md" data-action="open-rules"><span aria-hidden="true" style="font-weight:900">?</span><span>Как играть</span></button>${soundButtonHTML()}`;
+  }
+  return `<header class="topbar">
+    <div class="brand" aria-label="Крокодил"><span class="brand-mark" aria-hidden="true">🐊</span><span class="brand-text">Крокодил</span></div>
+    <div class="topbar-actions">${actions}</div>
+  </header>`;
+}
+
+/* ============ ЭКРАН НАСТРОЙКИ ============ */
+function startHintText() {
+  const n = state.participants.length;
+  const s = state.settings;
+  if (n === 0) return "Добавьте минимум двух участников — им предстоит показывать и угадывать.";
+  if (n === 1) return "Добавьте ещё одного участника: в «Крокодиле» нужен хотя бы один зритель.";
+  if (!s.categories.length) return "Выберите хотя бы одну тему.";
+  const timeText = s.time === 0 ? "без таймера" : `${s.time} сек на слово`;
+  if (s.rounds === 0) {
+    return `Готово: ${n} ${plural(n, ["участник", "участника", "участников"])} · круги без ограничения · ${timeText}.`;
+  }
+  const turns = n * s.rounds;
+  return `Готово: ${n} ${plural(n, ["участник", "участника", "участников"])} · ${turns} ${plural(turns, ["ход", "хода", "ходов"])} · ${timeText}.`;
+}
+function setupScreenHTML() {
+  const s = state.settings;
+  const themes = CATEGORY_ORDER.map(key => {
+    const c = CATEGORIES[key];
+    const active = s.categories.includes(key);
+    const icon = key === "adult"
+      ? `<span class="theme-icon text" aria-hidden="true">18+</span>`
+      : `<span class="theme-icon" aria-hidden="true">${c.emoji}</span>`;
+    return `<button type="button" class="theme-tile${active ? " is-active" : ""}" data-action="toggle-category" data-cat="${key}" aria-pressed="${active}">
+      ${icon}
+      <span class="theme-text"><span class="theme-name">${c.name}</span><span class="theme-desc">${c.desc}</span></span>
+      <span class="theme-check" aria-hidden="true">${ICONS.check}</span>
+    </button>`;
+  }).join("");
+  const roundButtons = [1, 2, 3, 5, 0].map(n => {
+    const active = s.rounds === n;
+    const label = n === 0 ? "∞" : n;
+    const aria = n === 0 ? "Без ограничения" : `${n} ${plural(n, ["круг", "круга", "кругов"])}`;
+    return `<button type="button" class="seg-btn${n === 0 ? " seg-btn--inf" : ""}${active ? " is-active" : ""}" data-action="set-rounds" data-value="${n}" aria-pressed="${active}" aria-label="${aria}" title="${aria}">${label}</button>`;
+  }).join("");
+  const timeButtons = [30, 60, 90, 120, 0].map(n => {
+    const active = s.time === n;
+    const label = n === 0 ? "∞" : n;
+    const aria = n === 0 ? "Без таймера" : `${n} секунд`;
+    return `<button type="button" class="seg-btn${n === 0 ? " seg-btn--inf" : ""}${active ? " is-active" : ""}" data-action="set-time" data-value="${n}" aria-pressed="${active}" aria-label="${aria}" title="${aria}">${label}</button>`;
+  }).join("");
+  return `${topbarHTML("setup")}
+  <main class="setup-shell">
+    <div class="setup-grid">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-croc">🐊</div>
+          <div class="float-card f1"><small>Средне · +2</small><b>Оливье</b></div>
+          <div class="float-card f2"><small>Сложно · +3</small><b>Тоторо</b></div>
+          <div class="float-card f3"><small>Легко · +1</small><b>Пикачу</b></div>
+        </div>
+        <span class="eyebrow"><span class="dot"></span>Вечеринка в жестах</span>
+        <h1 id="heroTitle"><span class="line">Покажи.</span><span class="line">Угадай.</span><span class="line accent">Победи.</span></h1>
+        <p class="hero-lede">Классический «Крокодил» для своих: объясняй слова <strong>только жестами и мимикой</strong>, выбирай сложность и собирай баллы. Никаких слов — только пантомима, азарт и немного безумия.</p>
+        <div class="steps" aria-label="Как играть">
+          <div class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body"><strong>Выбери слово из трёх</strong><span>Лёгкое, среднее или сложное — решаешь только ты.</span></div></div>
+          <div class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body"><strong>Покажи жестами</strong><span>Без слов и звуков. Таймер — если включён.</span></div></div>
+          <div class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body"><strong>Сорви баллы</strong><span>+1, +2 или +3 за слово. Замена тройки — минус 1 балл.</span></div></div>
+        </div>
+      </section>
+      <section class="setup-panel" aria-labelledby="setupTitle">
+        <div class="panel-head">
+          <div><p class="panel-kicker">Настройка игры</p><h2 id="setupTitle">Соберите компанию</h2></div>
+          <span class="panel-badge">👥 2–12 игроков</span>
+        </div>
+        <form id="setupForm" novalidate autocomplete="off">
+          <div class="field">
+            <label class="field-label" for="nameInput"><span class="step-dot">1</span>Участники <span class="field-hint" id="rosterCount"></span></label>
+            <div class="add-row">
+              <input class="text-input" id="nameInput" name="participant" type="text" maxlength="20" placeholder="Имя участника" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Имя участника" aria-describedby="nameError">
+              <button type="button" class="btn btn-dark btn-md" data-action="add-participant">Добавить</button>
+            </div>
+            <div class="roster" id="roster" aria-live="polite"></div>
+            <p class="form-error" id="nameError" role="alert"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="field-label" id="roundsLabel"><span class="step-dot">2</span>Кругов</div>
+              <div class="segmented" role="group" aria-labelledby="roundsLabel">
+                ${roundButtons}
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-label" id="timeLabel"><span class="step-dot">3</span>Время на слово</div>
+              <div class="segmented" role="group" aria-labelledby="timeLabel">
+                ${timeButtons}
+              </div>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <div class="field-label" id="themesLabel"><span class="step-dot">4</span>Темы <span class="field-hint">можно несколько</span></div>
+            <div class="theme-grid" role="group" aria-labelledby="themesLabel">${themes}</div>
+            <div class="age-note" id="ageNote" ${s.categories.includes("adult") ? "" : "hidden"}>🔞 Среди выбранных тем есть 18+. Играйте компанией совершеннолетних.</div>
+          </div>
+          <div class="start-zone">
+            <button type="submit" class="btn btn-primary btn-xl btn-block" id="startBtn">Начать игру ${ICONS.arrow}</button>
+            <p class="start-hint" id="startHint"></p>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>`;
+}
+function updateSetupDynamic() {
+  const roster = document.getElementById("roster");
+  if (!roster) return;
+  const n = state.participants.length;
+  roster.innerHTML = n
+    ? state.participants.map(p => `<span class="player-chip">${avatarHTML(p)}<span class="chip-name">${esc(p.name)}</span><button type="button" class="chip-remove" data-action="remove-participant" data-id="${p.id}" aria-label="Удалить участника ${esc(p.name)}">${ICONS.close}</button></span>`).join("")
+    : `<div class="roster-empty"><span aria-hidden="true">👥</span>Пока никого. Добавьте хотя бы двух участников.</div>`;
+  const count = document.getElementById("rosterCount");
+  if (count) count.textContent = n ? `${n} из ${MAX_PLAYERS}` : "";
+  const canStart = n >= 2 && state.settings.categories.length > 0;
+  const startBtn = document.getElementById("startBtn");
+  if (startBtn) startBtn.disabled = !canStart;
+  const hint = document.getElementById("startHint");
+  if (hint) hint.textContent = startHintText();
+  const age = document.getElementById("ageNote");
+  if (age) age.hidden = !state.settings.categories.includes("adult");
+  document.querySelectorAll(".theme-tile").forEach(tile => {
+    const active = state.settings.categories.includes(tile.dataset.cat);
+    tile.classList.toggle("is-active", active);
+    tile.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll('[data-action="set-rounds"]').forEach(btn => {
+    const active = Number(btn.dataset.value) === state.settings.rounds;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll('[data-action="set-time"]').forEach(btn => {
+    const active = Number(btn.dataset.value) === state.settings.time;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+function renderSetup() {
+  state.screen = "setup";
+  stopTimer();
+  state.phase = "intro";
+  const screen = document.getElementById("screen");
+  screen.innerHTML = setupScreenHTML();
+  updateSetupDynamic();
+  document.body.style.overflow = "";
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+}
+function setNameError(message) {
+  const err = document.getElementById("nameError");
+  const input = document.getElementById("nameInput");
+  if (err) {
+    err.textContent = message;
+    err.classList.remove("shake");
+    if (message) { void err.offsetWidth; err.classList.add("shake"); }
+  }
+  if (message && input) input.focus();
+}
+function addParticipant() {
+  const input = document.getElementById("nameInput");
+  if (!input) return;
+  const raw = input.value.replace(/\s+/g, " ").trim();
+  if (!raw) { setNameError("Введите имя участника."); return; }
+  if (Array.from(raw).length > 20) { setNameError("Слишком длинное имя — максимум 20 символов."); return; }
+  if (state.participants.length >= MAX_PLAYERS) { setNameError(`Максимум ${MAX_PLAYERS} участников.`); return; }
+  const lower = raw.toLocaleLowerCase("ru-RU");
+  if (state.participants.some(p => p.name.toLocaleLowerCase("ru-RU") === lower)) {
+    setNameError(`«${raw}» уже в игре — придумайте другое имя.`);
+    return;
+  }
+  state.participants.push({ id: state.nextPlayerId++, name: raw, colorIndex: state.colorCursor++ % PLAYER_COLORS.length, score: 0, guessed: 0, replaced: 0 });
+  setNameError("");
+  input.value = "";
+  sounds.add();
+  updateSetupDynamic();
+  input.focus({ preventScroll: true });
+}
+function removeParticipant(id) {
+  const idx = state.participants.findIndex(p => p.id === id);
+  if (idx < 0) return;
+  state.participants.splice(idx, 1);
+  setNameError("");
+  sounds.remove();
+  updateSetupDynamic();
+  const input = document.getElementById("nameInput");
+  if (input) input.focus({ preventScroll: true });
+}
+function toggleCategory(cat) {
+  const arr = state.settings.categories;
+  const idx = arr.indexOf(cat);
+  if (idx >= 0) {
+    arr.splice(idx, 1);
+    if (!arr.length) showToast("Нужна хотя бы одна тема — верни любую!");
+    sounds.click();
+  } else {
+    arr.push(cat);
+    sounds.click();
+    if (cat === "adult") showToast("Тема 18+ включена. Играйте только совершеннолетней компанией.");
+  }
+  updateSetupDynamic();
+}
+function startGame() {
+  if (state.participants.length < 2) {
+    updateSetupDynamic();
+    const input = document.getElementById("nameInput");
+    if (input) input.focus();
+    return;
+  }
+  if (!state.settings.categories.length) { updateSetupDynamic(); return; }
+  state.participants.forEach(p => { p.score = 0; p.guessed = 0; p.replaced = 0; });
+  state.roundsTotal = state.settings.rounds;
+  state.roundTime = state.settings.time;
+  state.selectedCategories = state.settings.categories.slice();
+  state.turnNumber = 1;
+  state.phase = "intro";
+  state.offer = null;
+  state.chosen = null;
+  state.turnPenalty = 0;
+  state.turnReplaces = 0;
+  state.result = null;
+  state.categoryBag = [];
+  state.lastCategory = null;
+  state.usedWords = {};
+  state.resolved = false;
+  state.lastReplaceAt = 0;
+  state.finalData = null;
+  stopTimer();
+  sounds.select();
+  state.screen = "game";
+  renderGame({ phaseChanged: true });
+}
+/* ============ ТАЙМЕР ============ */
+function formatClock(ms) {
+  const total = Math.max(0, Math.ceil(ms / 1000));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+function startTimer(durationMs) {
+  cancelAnimationFrame(state.timerRaf);
+  state.timerTotalMs = durationMs;
+  state.timerRemainingMs = durationMs;
+  state.timerEndAt = performance.now() + durationMs;
+  state.timerRunning = true;
+  state.timerPaused = false;
+  state.lastTickSecond = null;
+  updateTimerVisual(durationMs);
+  state.timerRaf = requestAnimationFrame(tickTimerFrame);
+}
+function tickTimerFrame(now) {
+  if (!state.timerRunning || state.phase !== "active") return;
+  const remaining = Math.max(0, state.timerEndAt - now);
+  state.timerRemainingMs = remaining;
+  updateTimerVisual(remaining);
+  if (remaining <= 0) {
+    state.timerRunning = false;
+    cancelAnimationFrame(state.timerRaf);
+    finishTurn("timeout");
+    return;
+  }
+  state.timerRaf = requestAnimationFrame(tickTimerFrame);
+}
+function updateTimerVisual(remaining) {
+  const els = state.timerEls;
+  if (!els) return;
+  const total = Math.max(1, state.timerTotalMs);
+  const frac = Math.min(1, Math.max(0, remaining / total));
+  const offset = TIMER_CIRC * (1 - frac);
+  if (els.ring) els.ring.style.strokeDashoffset = offset.toFixed(2);
+  const seconds = Math.max(0, Math.ceil(remaining / 1000));
+  if (els.num) els.num.textContent = formatClock(remaining);
+  const low = seconds <= 10 && remaining > 0;
+  const mid = !low && frac <= 0.5;
+  if (els.panel) {
+    els.panel.classList.toggle("is-low", low);
+    els.panel.classList.toggle("is-mid", mid);
+  }
+  if (els.num) els.num.classList.toggle("is-low", low);
+  if (low && seconds !== state.lastTickSecond) {
+    state.lastTickSecond = seconds;
+    if (seconds <= 3) sounds.urgent(); else sounds.tick();
+  } else if (!low && seconds > 10) {
+    state.lastTickSecond = null;
+  }
+}
+function pauseTimer() {
+  if (!state.timerRunning) return;
+  state.timerRemainingMs = Math.max(0, state.timerEndAt - performance.now());
+  state.timerRunning = false;
+  state.timerPaused = true;
+  cancelAnimationFrame(state.timerRaf);
+  updateTimerVisual(state.timerRemainingMs);
+}
+function resumeTimer() {
+  if (state.phase !== "active" || state.timerRunning) return;
+  const remaining = state.timerRemainingMs;
+  state.timerPaused = false;
+  if (remaining <= 0) { finishTurn("timeout"); return; }
+  state.timerEndAt = performance.now() + remaining;
+  state.timerRunning = true;
+  const seconds = Math.ceil(remaining / 1000);
+  state.lastTickSecond = seconds <= 10 ? seconds : null;
+  state.timerRaf = requestAnimationFrame(tickTimerFrame);
+}
+function stopTimer() {
+  state.timerRunning = false;
+  state.timerPaused = false;
+  cancelAnimationFrame(state.timerRaf);
+  state.timerRaf = 0;
+  state.timerEls = null;
+}
+
+/* ============ КОЛОДА ============ */
+function drawCategory() {
+  if (!state.categoryBag.length) {
+    state.categoryBag = shuffle(state.selectedCategories.slice());
+    if (state.categoryBag.length > 1 && state.categoryBag[0] === state.lastCategory) state.categoryBag.reverse();
+  } else if (state.categoryBag.length > 1 && state.categoryBag[0] === state.lastCategory) {
+    const j = 1 + Math.floor(Math.random() * (state.categoryBag.length - 1));
+    [state.categoryBag[0], state.categoryBag[j]] = [state.categoryBag[j], state.categoryBag[0]];
+  }
+  const cat = state.categoryBag.shift();
+  state.lastCategory = cat;
+  return cat;
+}
+function pickWord(category, diff, exclude) {
+  const key = `${category}:${diff}`;
+  const all = WORDS[category][diff];
+  if (!state.usedWords[key]) state.usedWords[key] = new Set();
+  const used = state.usedWords[key];
+  const isExcluded = w => exclude.has(w.toLocaleLowerCase("ru-RU"));
+  let pool = all.filter(w => !used.has(w) && !isExcluded(w));
+  if (!pool.length) {
+    used.clear();
+    pool = all.filter(w => !isExcluded(w));
+  }
+  if (!pool.length) pool = all.slice();
+  const word = pool[Math.floor(Math.random() * pool.length)];
+  used.add(word);
+  return word;
+}
+function dealOffer(excludeWords = null) {
+  const category = drawCategory();
+  const exclude = new Set();
+  if (excludeWords) excludeWords.forEach(w => exclude.add(w.toLocaleLowerCase("ru-RU")));
+  const words = {};
+  DIFF_ORDER.forEach(diff => {
+    const word = pickWord(category, diff, exclude);
+    words[diff] = word;
+    exclude.add(word.toLocaleLowerCase("ru-RU"));
+  });
+  return { category, words };
+}
+
+/* ============ РЕНДЕР ИГРЫ ============ */
+function categoryPillHTML(key) {
+  const c = CATEGORIES[key];
+  return `<span class="cat-pill" data-cat="${key}"><span class="cat-emoji" aria-hidden="true">${c.emoji}</span>${esc(c.name)}</span>`;
+}
+function scoreboardHTML(delta = null) {
+  const active = currentPlayer();
+  const round = isEndlessRounds() ? currentRound() : Math.min(currentRound(), state.roundsTotal);
+  const rows = state.participants.map(p => {
+    const isActive = p.id === active.id;
+    const bump = !!(delta && delta.playerId === p.id);
+    return `<li class="score-row${isActive ? " is-active" : ""}">
+      ${avatarHTML(p)}
+      <div class="score-info"><span class="score-name">${esc(p.name)}</span><span class="score-role">${isActive ? "показывает" : ""}</span></div>
+      <span class="score-value${p.score < 0 ? " is-negative" : ""}${bump ? " bump" : ""}">${displayScore(p.score)}</span>
+      ${bump ? `<span class="score-delta${delta.amount < 0 ? " neg" : ""}" aria-hidden="true">${scoreDeltaText(delta.amount)}</span>` : ""}
+    </li>`;
+  }).join("");
+  return `<aside class="scoreboard" aria-label="Таблица счёта">
+    <div class="score-head"><h2>Игроки</h2><span class="score-round"${isEndlessRounds() ? ' title="Круги не ограничены"' : ""}>Круг ${round}${isEndlessRounds() ? " · ∞" : ` из ${state.roundsTotal}`}</span></div>
+    <ol class="score-list">${rows}</ol>
+    <p class="score-foot">За слово: <b>+1 / +2 / +3</b><br>Замена тройки: <b>−1 балл</b></p>
+  </aside>`;
+}
+function introArenaHTML() {
+  const p = currentPlayer();
+  const kicker = isEndlessRounds()
+    ? `Круг ${currentRound()} · Ход ${state.turnNumber} · ∞`
+    : `Круг ${currentRound()} из ${state.roundsTotal} · Ход ${state.turnNumber} из ${totalTurns()}`;
+  return `<div class="intro-screen">
+    <div class="turn-kicker">${kicker}</div>
+    ${avatarHTML(p, "intro-avatar")}
+    <h2 tabindex="-1">Ход: ${esc(p.name)}!</h2>
+    <p class="intro-text">Передайте устройство тому, кто показывает. Остальные, не подглядывайте: сейчас появятся три слова, и одно из них нужно будет объяснить жестами.</p>
+    <div class="intro-pills">
+      <span class="pill">${ICONS.hand}Только жесты и мимика</span>
+      <span class="pill">${ICONS.clock}${hasTimer() ? `${state.roundTime} секунд на слово` : "Без таймера"}</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-xl" data-action="deal">${ICONS.user}Показать три слова</button>
+    <p class="intro-note">Слова увидит только тот, кто держит устройство. Выбери сложность — и показывай!</p>
+  </div>`;
+}
+function offerArenaHTML() {
+  const p = currentPlayer();
+  const o = state.offer;
+  const cards = DIFF_ORDER.map(diff => {
+    const d = DIFFICULTIES[diff];
+    const word = o.words[diff];
+    return `<button type="button" class="word-card word-card--${diff}" data-action="choose-word" data-diff="${diff}" aria-label="${d.name}: ${esc(word)}. ${pointsCount(d.points)}">
+      <span class="card-top"><span class="diff-pill"><i></i>${d.name}</span><span class="points-badge">+${d.points} ${plural(d.points, ["балл", "балла", "баллов"])}</span></span>
+      <span class="card-word ${wordLenClass(word)}">${esc(word)}</span>
+      <span class="card-cta"><span>Выбрать слово</span>${ICONS.arrow}</span>
+    </button>`;
+  }).join("");
+  return `<div class="offer-screen">
+    <div class="offer-head">
+      <div>
+        <div class="offer-meta">${categoryPillHTML(o.category)}<span class="turn-pill">${ICONS.user}Ход: ${esc(p.name)}</span></div>
+        <h2 tabindex="-1">Выбери слово</h2>
+        <p>Одно из трёх — его и будешь показывать. Чем сложнее слово, тем больше баллов.</p>
+      </div>
+      <div class="offer-score${p.score < 0 ? " is-negative" : ""}"><span>Твой счёт</span><strong>${displayScore(p.score)}</strong></div>
+    </div>
+    <div class="cards">${cards}</div>
+    <div class="replace-row">
+      <button type="button" class="btn btn-replace" id="replaceBtn" data-action="replace" title="Заменить все три слова. Спишется 1 балл.">${ICONS.refresh}<span>Заменить тройку</span><span class="cost">−1 балл</span></button>
+      <p class="replace-hint">Каждая замена списывает 1 балл с твоего счёта. Менять можно сколько угодно раз — счёт может уйти в минус.</p>
+    </div>
+  </div>`;
+}
+function timerPanelHTML() {
+  if (!hasTimer()) {
+    return `<div class="timer-panel timer-panel--endless" id="timerPanel" aria-label="Без таймера">
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 172 172" aria-hidden="true">
+          <circle class="track" cx="86" cy="86" r="${TIMER_RADIUS}"></circle>
+          <circle class="progress" cx="86" cy="86" r="${TIMER_RADIUS}" stroke-dasharray="${TIMER_CIRC.toFixed(2)}" stroke-dashoffset="0"></circle>
+        </svg>
+        <div class="timer-num timer-num--inf" aria-hidden="true">∞</div>
+      </div>
+      <div class="timer-copy"><span class="timer-caption">Без таймера</span><span class="timer-total">пока не надоест</span></div>
+    </div>`;
+  }
+  return `<div class="timer-panel" id="timerPanel">
+    <div class="timer-ring-wrap">
+      <svg class="timer-ring" viewBox="0 0 172 172" aria-hidden="true">
+        <circle class="track" cx="86" cy="86" r="${TIMER_RADIUS}"></circle>
+        <circle class="progress" id="timerProgress" cx="86" cy="86" r="${TIMER_RADIUS}" stroke-dasharray="${TIMER_CIRC.toFixed(2)}" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="timer-num" id="timerNum" role="timer" aria-label="Осталось времени">${formatClock(state.roundTime * 1000)}</div>
+    </div>
+    <div class="timer-copy"><span class="timer-caption">Осталось</span><span class="timer-total">из ${state.roundTime} сек</span></div>
+  </div>`;
+}
+function activeArenaHTML() {
+  const p = currentPlayer();
+  const c = state.chosen;
+  const d = DIFFICULTIES[c.difficulty];
+  const timeFoot = hasTimer() ? `${ICONS.clock}${state.roundTime} сек` : `${ICONS.clock}Без таймера`;
+  const note = hasTimer()
+    ? "Нажми «Угадали!», когда слово назовут. Если время выйдет само — попытка сгорит, а баллы за слово не начислятся."
+    : "Нажми «Угадали!», когда слово назовут. Таймера нет — играйте, пока не надоест.";
+  return `<div class="active-screen">
+    <div class="active-meta">${categoryPillHTML(c.category)}<span class="turn-pill">${ICONS.user}Показывает: ${esc(p.name)}</span></div>
+    <div class="active-main">
+      <div class="active-word-card active-word-card--${c.difficulty}">
+        <div class="active-word-top"><span class="diff-pill"><i></i>${d.name}</span><span class="points-badge">+${d.points} ${plural(d.points, ["балл", "балла", "баллов"])} за слово</span></div>
+        <h2 class="sr-only">Твоё слово: ${esc(c.word)}</h2>
+        <div class="active-word ${wordLenClass(c.word)}" aria-hidden="true">${esc(c.word)}</div>
+        <div class="active-word-foot"><span>${ICONS.eyeOff}Без слов, звуков и подсказок</span><span>${timeFoot}</span></div>
+      </div>
+      ${timerPanelHTML()}
+    </div>
+    <div class="active-actions">
+      <button type="button" class="btn btn-success" data-action="guessed">${ICONS.check}<span>Угадали!</span><b>+${d.points}</b></button>
+      <button type="button" class="btn btn-skip" data-action="skip" title="Засчитать попытку без баллов">Пропустить</button>
+    </div>
+    <p class="active-note">${note}</p>
+  </div>`;
+}
+function resultArenaHTML() {
+  const r = state.result;
+  const p = state.participants.find(x => x.id === r.playerId) || currentPlayer();
+  const d = DIFFICULTIES[r.difficulty];
+  const isSuccess = r.result === "guessed";
+  let badge, sub;
+  if (r.result === "guessed") { badge = "🎉 Слово угадано!"; sub = `Тема: ${CATEGORIES[r.category].name}`; }
+  else if (r.result === "timeout") { badge = "⏰ Время вышло!"; sub = `Тема: ${CATEGORIES[r.category].name}`; }
+  else { badge = "🙈 Пропущено"; sub = `Тема: ${CATEGORIES[r.category].name}`; }
+  const netText = r.net === 0 ? "0 баллов" : `${signed(r.net)} ${plural(r.net, ["балл", "балла", "баллов"])}`;
+  const rows = [];
+  if (isSuccess) {
+    rows.push(`<div class="calc-row"><span>За ${d.label}</span><strong class="pos">+${r.points} ${plural(r.points, ["балл", "балла", "баллов"])}</strong></div>`);
+  }
+  if (r.penalty > 0) {
+    rows.push(`<div class="calc-row"><span>Замены: ${r.replaceCount} × −1</span><strong class="neg">−${r.penalty} ${plural(r.penalty, ["балл", "балла", "баллов"])}</strong></div>`);
+  }
+  rows.push(`<div class="calc-row total"><span>Итого за ход</span><strong class="${r.net > 0 ? "pos" : r.net < 0 ? "neg" : ""}">${netText}</strong></div>`);
+  const notes = [];
+  if (isSuccess) notes.push(`Слово засчитано. ${esc(p.name)} получает ${pointsCount(r.points)}${r.penalty > 0 ? `, но ${plural(r.penalty, ["замена списала", "замены списали", "замен списали"])} ${pointsCount(r.penalty)}` : ""}.`);
+  else if (r.result === "timeout") notes.push("Время вышло — слово не засчитано. В следующий раз получится!");
+  else notes.push("Слово пропущено — баллы за него не начисляются.");
+  const nextLabel = isLastTurn() ? `К итогам игры ${ICONS.arrow}` : `Следующий игрок ${ICONS.arrow}`;
+  return `<div class="result-screen result--${isSuccess ? "success" : "fail"}">
+    <div class="result-badge">${badge}</div>
+    <h2 class="result-word" tabindex="-1">«${esc(r.word)}»</h2>
+    <p class="result-sub">${sub}</p>
+    <div class="result-calc">${rows.join("")}</div>
+    <div class="result-score-chip${p.score < 0 ? " is-negative" : ""}"><span>${esc(p.name)} · счёт:</span><b>${displayScore(p.score)} ${plural(p.score, ["балл", "балла", "баллов"])}</b></div>
+    <p class="result-sub" style="max-width:460px;margin-bottom:22px">${notes.join(" ")}</p>
+    <button type="button" class="btn btn-primary btn-xl" data-action="next">${nextLabel}</button>
+  </div>`;
+}
+function arenaHTML() {
+  if (state.phase === "intro") return introArenaHTML();
+  if (state.phase === "offer") return offerArenaHTML();
+  if (state.phase === "active") return activeArenaHTML();
+  return resultArenaHTML();
+}
+function renderGame(opts = {}) {
+  state.screen = "game";
+  const delta = opts.delta || null;
+  document.getElementById("screen").innerHTML = `${topbarHTML("game")}
+    <main class="game-shell">
+      <div class="game-layout">
+        ${scoreboardHTML(delta)}
+        <section class="arena" id="arena" tabindex="-1" aria-label="Игровое поле">${arenaHTML()}</section>
+      </div>
+    </main>`;
+  if (state.phase === "active" && hasTimer()) {
+    state.timerEls = {
+      panel: document.getElementById("timerPanel"),
+      ring: document.getElementById("timerProgress"),
+      num: document.getElementById("timerNum")
+    };
+    startTimer(state.roundTime * 1000);
+  } else {
+    stopTimer();
+  }
+  if (opts.phaseChanged) window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  requestAnimationFrame(() => {
+    const list = document.querySelector(".score-list");
+    const row = list ? list.querySelector(".score-row.is-active") : null;
+    if (!list || !row || list.scrollWidth <= list.clientWidth + 4) return;
+    const listRect = list.getBoundingClientRect();
+    const rowRect = row.getBoundingClientRect();
+    const target = list.scrollLeft + (rowRect.left - listRect.left) - (list.clientWidth - rowRect.width) / 2;
+    list.scrollTo({ left: Math.max(0, target), behavior: prefersReducedMotion ? "auto" : "smooth" });
+  });
+  let focusSel = opts.focus || null;
+  if (!focusSel) {
+    if (state.phase === "offer") focusSel = ".word-card";
+    else if (state.phase === "active") focusSel = "#arena";
+    else if (state.phase === "result") focusSel = ".result-word";
+    else focusSel = "#arena h2";
+  }
+  if (focusSel) {
+    requestAnimationFrame(() => {
+      const el = document.querySelector(focusSel);
+      if (el) { try { el.focus({ preventScroll: true }); } catch (err) {} }
+    });
+  }
+}
+
+/* ============ ХОДЫ ============ */
+function dealFromIntro() {
+  if (state.phase !== "intro") return;
+  state.offer = dealOffer();
+  state.chosen = null;
+  state.result = null;
+  state.phase = "offer";
+  sounds.click();
+  renderGame({ phaseChanged: true });
+}
+function chooseWord(diff) {
+  if (state.phase !== "offer" || !state.offer) return;
+  const word = state.offer.words[diff];
+  if (!word) return;
+  state.chosen = { difficulty: diff, word, points: DIFFICULTIES[diff].points, category: state.offer.category };
+  state.phase = "active";
+  state.resolved = false;
+  sounds.select();
+  renderGame({ phaseChanged: true });
+}
+function replaceOffer() {
+  if (state.phase !== "offer" || !state.offer) return;
+  const now = performance.now();
+  if (now - state.lastReplaceAt < 280) return;
+  state.lastReplaceAt = now;
+  const p = currentPlayer();
+  p.score -= 1;
+  p.replaced += 1;
+  state.turnPenalty += 1;
+  state.turnReplaces += 1;
+  const oldWords = new Set(Object.values(state.offer.words));
+  state.offer = dealOffer(oldWords);
+  sounds.replace();
+  showToast("Новая тройка! −1 балл с твоего счёта.");
+  renderGame({ phaseChanged: false, delta: { playerId: p.id, amount: -1 }, focus: ".word-card" });
+}
+function finishTurn(result) {
+  if (state.phase !== "active" || state.resolved || !state.chosen) return;
+  state.resolved = true;
+  state.timerRunning = false;
+  state.timerPaused = false;
+  cancelAnimationFrame(state.timerRaf);
+  const p = currentPlayer();
+  const c = state.chosen;
+  const d = DIFFICULTIES[c.difficulty];
+  const gained = result === "guessed" ? d.points : 0;
+  if (gained > 0) {
+    p.score += gained;
+    p.guessed += 1;
+  }
+  const net = gained - state.turnPenalty;
+  state.result = {
+    result, playerId: p.id, word: c.word, difficulty: c.difficulty, category: c.category,
+    points: d.points, gained, penalty: state.turnPenalty, replaceCount: state.turnReplaces, net
+  };
+  state.phase = "result";
+  if (result === "guessed") {
+    sounds.success();
+    confetti.burst({ x: window.innerWidth / 2, y: window.innerHeight * 0.3, count: 65, power: 1 });
+  } else if (result === "timeout") {
+    sounds.timeout();
+  } else {
+    sounds.fail();
+  }
+  renderGame({ phaseChanged: true, delta: gained > 0 ? { playerId: p.id, amount: gained } : null });
+}
+function advanceTurn() {
+  if (state.phase !== "result") return;
+  if (isLastTurn()) { showFinal(false); return; }
+  state.turnNumber += 1;
+  state.phase = "intro";
+  state.offer = null;
+  state.chosen = null;
+  state.result = null;
+  state.turnPenalty = 0;
+  state.turnReplaces = 0;
+  state.resolved = false;
+  state.lastReplaceAt = 0;
+  sounds.click();
+  renderGame({ phaseChanged: true });
+}
+/* ============ ФИНАЛ ============ */
+function finalScreenHTML() {
+  const { sorted, winners, early } = state.finalData;
+  const topScore = winners.length ? winners[0].score : 0;
+  const names = winners.map(p => esc(p.name));
+  let heading;
+  if (winners.length === 1) heading = `Победитель — <span class="accent">${names[0]}</span>`;
+  else if (winners.length === 2) heading = `Победители — <span class="accent">${names[0]} и ${names[1]}</span>`;
+  else if (winners.length === 3) heading = `Победители — <span class="accent">${names[0]}, ${names[1]} и ${names[2]}</span>`;
+  else heading = `<span class="accent">Победители</span> — вся компания`;
+  const topText = `${displayScore(topScore)} ${plural(topScore, ["балл", "балла", "баллов"])}`;
+  const endless = isEndlessRounds();
+  const eyebrow = early
+    ? (endless ? "Бесконечная партия завершена" : "Партия завершена досрочно")
+    : "Партия окончена";
+  let subtitle;
+  if (early) {
+    subtitle = endless
+      ? "Бесконечная партия остановлена — в финале текущий счёт."
+      : "Партия завершена досрочно — в финале текущий счёт.";
+  } else {
+    subtitle = `Все круги позади. Лучший счёт — ${topText}.`;
+  }
+  if (winners.length > 3) subtitle += ` Победители: ${names.join(", ")}.`;
+  const medals = ["🥇", "🥈", "🥉"];
+  const ranks = [];
+  sorted.forEach((p, i) => {
+    ranks.push(i > 0 && p.score === sorted[i - 1].score ? ranks[i - 1] : i + 1);
+  });
+  const podium = [1, 0, 2].filter(i => sorted[i]).map(i => {
+    const p = sorted[i];
+    const rank = ranks[i];
+    return `<div class="podium-place place-${rank}" role="listitem" aria-label="${rank} место: ${esc(p.name)}, ${displayScore(p.score)} ${plural(p.score, ["балл", "балла", "баллов"])}">
+      <div class="podium-card">
+        <span class="podium-medal" aria-hidden="true">${medals[rank - 1]}</span>
+        ${avatarHTML(p, "podium-avatar")}
+        <span class="podium-name">${esc(p.name)}</span>
+        <span class="podium-score">${displayScore(p.score)}<small>${plural(p.score, ["балл", "балла", "баллов"])}</small></span>
+        <span class="podium-stats">${p.guessed} ${plural(p.guessed, ["слово", "слова", "слов"])} · ${p.replaced} ${plural(p.replaced, ["замена", "замены", "замен"])}</span>
+      </div>
+      <div class="podium-base" aria-hidden="true"></div>
+    </div>`;
+  }).join("");
+  const rest = sorted.slice(3);
+  const restHTML = rest.length ? `<div class="final-rest" aria-label="Остальные участники">${rest.map((p, i) => `<div class="final-row">
+    <span class="place">${ranks[i + 3]}</span>
+    ${avatarHTML(p)}
+    <span class="final-name">${esc(p.name)}</span>
+    <span class="final-stats">${p.guessed} ${plural(p.guessed, ["слово", "слова", "слов"])} · ${p.replaced} ${plural(p.replaced, ["замена", "замены", "замен"])}</span>
+    <span class="final-score${p.score < 0 ? " neg" : ""}">${displayScore(p.score)}</span>
+  </div>`).join("")}</div>` : "";
+  const roundsText = endless ? "круги без ограничения" : `${state.roundsTotal} ${plural(state.roundsTotal, ["круг", "круга", "кругов"])}`;
+  const timeText = hasTimer() ? `${state.roundTime} сек на слово` : "без таймера";
+  return `${topbarHTML("final")}
+  <main class="final-shell">
+    <section class="final-hero">
+      <span class="eyebrow warm">${eyebrow}</span>
+      <h1 tabindex="-1">${heading}</h1>
+      <p>${subtitle}</p>
+    </section>
+    <div class="podium" role="list" aria-label="Пьедестал победителей">${podium}</div>
+    ${restHTML}
+    <div class="final-actions">
+      <button type="button" class="btn btn-primary btn-lg" data-action="play-again">${ICONS.refresh}Играть снова</button>
+      <button type="button" class="btn btn-ghost btn-lg" data-action="change-setup">Изменить состав</button>
+    </div>
+    <p class="final-note">В этой партии: ${state.participants.length} ${plural(state.participants.length, ["участник", "участника", "участников"])} · ${roundsText} · ${timeText}.<br>Другие темы и настройки — по кнопке «Изменить состав».</p>
+  </main>`;
+}
+function showFinal(early = false) {
+  stopTimer();
+  if (state.modal) closeModal({ noResume: true });
+  const sorted = [...state.participants].sort((a, b) => (b.score - a.score) || (b.guessed - a.guessed) || (a.id - b.id));
+  const topScore = sorted.length ? sorted[0].score : 0;
+  const winners = sorted.filter(p => p.score === topScore);
+  state.finalData = { sorted, winners, early: !!early };
+  state.screen = "final";
+  state.phase = "final";
+  state.modal = null;
+  document.getElementById("modalRoot").innerHTML = "";
+  document.body.style.overflow = "";
+  document.getElementById("screen").innerHTML = finalScreenHTML();
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  requestAnimationFrame(() => {
+    const heading = document.querySelector(".final-hero h1");
+    if (heading) { try { heading.focus({ preventScroll: true }); } catch (err) {} }
+  });
+  confetti.celebrate();
+  sounds.final();
+}
+
+/* ============ ЗВУК ВКЛ/ВЫКЛ ============ */
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.querySelectorAll('[data-action="toggle-sound"]').forEach(btn => {
+    btn.classList.toggle("is-off", !state.soundOn);
+    btn.innerHTML = state.soundOn ? ICONS.soundOn : ICONS.soundOff;
+    const label = state.soundOn ? "Выключить звук" : "Включить звук";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    btn.setAttribute("aria-pressed", String(state.soundOn));
+  });
+  if (state.soundOn) sounds.click();
+  showToast(state.soundOn ? "Звук включён" : "Звук выключен");
+}
+
+/* ============ ФОКУС В МОДАЛКЕ ============ */
+function trapModalFocus(event) {
+  const modal = document.querySelector("#modalRoot .modal");
+  if (!modal) return;
+  const focusables = [...modal.querySelectorAll('button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.getClientRects().length > 0);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+/* ============ СОБЫТИЯ ============ */
+document.addEventListener("click", event => {
+  const actionEl = event.target.closest("[data-action]");
+  if (!actionEl) return;
+  const action = actionEl.dataset.action;
+  if (action === "backdrop-close") {
+    if (event.target === actionEl) closeModal();
+    return;
+  }
+  switch (action) {
+    case "close-modal": closeModal(); break;
+    case "add-participant": addParticipant(); break;
+    case "remove-participant": removeParticipant(Number(actionEl.dataset.id)); break;
+    case "toggle-category": toggleCategory(actionEl.dataset.cat); break;
+    case "set-rounds":
+      state.settings.rounds = Number(actionEl.dataset.value);
+      sounds.click();
+      updateSetupDynamic();
+      break;
+    case "set-time":
+      state.settings.time = Number(actionEl.dataset.value);
+      sounds.click();
+      updateSetupDynamic();
+      break;
+    case "open-rules": openModal("rules"); break;
+    case "open-finish": openModal("finish"); break;
+    case "confirm-finish":
+      closeModal({ noResume: true });
+      showFinal(true);
+      break;
+    case "toggle-sound": toggleSound(); break;
+    case "deal": dealFromIntro(); break;
+    case "choose-word": chooseWord(actionEl.dataset.diff); break;
+    case "replace": replaceOffer(); break;
+    case "guessed": finishTurn("guessed"); break;
+    case "skip": finishTurn("skipped"); break;
+    case "next": advanceTurn(); break;
+    case "play-again":
+      confetti.clear();
+      startGame();
+      break;
+    case "change-setup":
+      confetti.clear();
+      sounds.click();
+      renderSetup();
+      break;
+    default: break;
+  }
+});
+
+document.addEventListener("submit", event => {
+  if (event.target && event.target.id === "setupForm") {
+    event.preventDefault();
+    startGame();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (state.modal) {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+    if (event.key === "Tab") {
+      trapModalFocus(event);
+      return;
+    }
+  }
+  const target = event.target;
+  if (target && target.id === "nameInput" && event.key === "Enter") {
+    event.preventDefault();
+    addParticipant();
+  }
+});
+
+document.addEventListener("input", event => {
+  if (event.target && event.target.id === "nameInput") {
+    const err = document.getElementById("nameError");
+    if (err && err.textContent) {
+      err.textContent = "";
+      err.classList.remove("shake");
+    }
+  }
+});
+
+/* ============ СТАРТ ============ */
+renderSetup();
+</script>
+</body>
+</html>
