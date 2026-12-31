@@ -234,6 +234,7 @@ button:disabled{cursor:not-allowed;}
 .intro-avatar{width:106px;height:106px;font-size:42px;margin:24px 0 18px;border-width:2.5px;box-shadow:0 0 0 9px rgba(255,246,228,.06),0 10px 0 rgba(4,14,11,.4);transform:rotate(-3deg);}
 .intro-screen h2{margin:0 0 10px;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.04em;font-weight:900;overflow-wrap:anywhere;max-width:100%;}
 .intro-screen h2:focus{outline:none;}
+.intro-screen h2.is-long{font-size:clamp(22px,3.1vw,38px);line-height:1.08;letter-spacing:-.03em;}
 .intro-text{margin:0;max-width:520px;color:#b3c7bc;font-size:16px;line-height:1.55;}
 .intro-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 26px;}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,246,228,.07);border:1px solid rgba(255,246,228,.12);font-size:13px;font-weight:700;color:#d9e5dd;line-height:1.1;white-space:nowrap;}
@@ -255,6 +256,7 @@ button:disabled{cursor:not-allowed;}
 .cat-pill[data-cat="random"]{--cat:#c8f560;}
 .turn-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,246,228,.07);border:1px solid rgba(255,246,228,.13);font-size:12.5px;font-weight:700;color:#c4d5cb;line-height:1;white-space:nowrap;}
 .turn-pill svg{width:13px;height:13px;flex:0 0 auto;}
+.turn-pill.is-long{white-space:normal;overflow-wrap:anywhere;line-height:1.25;max-width:100%;}
 .offer-head h2{margin:0 0 7px;font-size:clamp(30px,3.4vw,44px);line-height:1;letter-spacing:-.035em;font-weight:900;}
 .offer-head h2:focus{outline:none;}
 .offer-head p{margin:0;max-width:560px;color:#adc1b6;font-size:14.5px;line-height:1.48;}
@@ -384,6 +386,7 @@ button:disabled{cursor:not-allowed;}
 .final-hero{text-align:center;padding:14px 0 4px;animation:fadeUp .4s ease both;}
 .final-hero h1{margin:16px 0 10px;font-size:clamp(38px,5.2vw,68px);line-height:1;letter-spacing:-.04em;font-weight:900;overflow-wrap:anywhere;}
 .final-hero h1:focus{outline:none;}
+.final-hero h1.is-long{font-size:clamp(26px,3.6vw,46px);line-height:1.05;}
 .final-hero h1 .accent{color:var(--lime);}
 .final-hero p{margin:0 auto;max-width:600px;color:#b2c6bb;font-size:16px;line-height:1.5;}
 .podium{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,18px);margin:32px auto 24px;width:100%;max-width:760px;animation:fadeUp .45s .08s ease both;}
@@ -398,7 +401,7 @@ button:disabled{cursor:not-allowed;}
 .podium-place.place-3 .podium-medal{--medal:#f2b27a;}
 .podium-avatar{width:58px;height:58px;font-size:22px;border-width:2px;box-shadow:0 4px 0 rgba(4,14,11,.22);}
 .podium-place.place-1 .podium-avatar{width:68px;height:68px;font-size:26px;}
-.podium-name{font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%;}
+.podium-name{font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere;max-width:100%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .podium-place.place-1 .podium-name{font-size:20px;}
 .podium-score{display:inline-flex;align-items:baseline;gap:5px;padding:6px 11px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:17px;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap;}
 .podium-score small{font-size:10.5px;font-weight:700;color:#b8cbbf;letter-spacing:0;}
@@ -425,7 +428,7 @@ button:disabled{cursor:not-allowed;}
   .scoreboard{position:static;padding:10px 10px 9px;border-radius:20px;}
   .score-head{padding:2px 5px 8px;}
   .score-list{display:flex;gap:6px;overflow-x:auto;padding:1px 2px 3px;scrollbar-width:thin;}
-  .score-row{flex:0 0 auto;min-width:136px;padding:6px 10px 6px 6px;background:rgba(255,246,228,.04);border-color:rgba(255,246,228,.07);gap:8px;}
+  .score-row{flex:0 0 auto;min-width:136px;max-width:210px;padding:6px 10px 6px 6px;background:rgba(255,246,228,.04);border-color:rgba(255,246,228,.07);gap:8px;}
   .score-row .avatar{width:28px;height:28px;font-size:11px;}
   .score-name{font-size:13px;}
   .score-role{display:none;}
@@ -489,6 +492,7 @@ button:disabled{cursor:not-allowed;}
   .active-note{font-size:11.5px;margin-top:10px;}
   .intro-avatar{width:92px;height:92px;font-size:36px;margin:18px 0 16px;}
   .intro-screen h2{font-size:clamp(32px,9vw,44px);}
+  .intro-screen h2.is-long{font-size:clamp(20px,5.6vw,28px);}
   .intro-text{font-size:14.5px;}
   .intro-pills{margin:16px 0 22px;}
   .result-word{font-size:clamp(30px,8vw,48px);}
@@ -497,6 +501,7 @@ button:disabled{cursor:not-allowed;}
   .calc-row.total strong{font-size:22px;}
   .result-score-chip{margin:12px 0 18px;}
   .final-hero h1{font-size:clamp(34px,8vw,52px);}
+  .final-hero h1.is-long{font-size:clamp(23px,6vw,32px);}
   .final-hero p{font-size:14.5px;}
   .podium{gap:8px;margin:28px auto 20px;}
   .podium-card{padding:18px 8px 13px;border-radius:18px;gap:7px;}
@@ -1180,7 +1185,7 @@ function setupScreenHTML() {
           <div class="field">
             <label class="field-label" for="nameInput"><span class="step-dot">1</span>Участники <span class="field-hint" id="rosterCount"></span></label>
             <div class="add-row">
-              <input class="text-input" id="nameInput" name="participant" type="text" maxlength="20" placeholder="Имя участника" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Имя участника" aria-describedby="nameError">
+              <input class="text-input" id="nameInput" name="participant" type="text" placeholder="Имя участника" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Имя участника" aria-describedby="nameError">
               <button type="button" class="btn btn-dark btn-md" data-action="add-participant">Добавить</button>
             </div>
             <div class="roster" id="roster" aria-live="polite"></div>
@@ -1219,7 +1224,7 @@ function updateSetupDynamic() {
   if (!roster) return;
   const n = state.participants.length;
   roster.innerHTML = n
-    ? state.participants.map(p => `<span class="player-chip">${avatarHTML(p)}<span class="chip-name">${esc(p.name)}</span><button type="button" class="chip-remove" data-action="remove-participant" data-id="${p.id}" aria-label="Удалить участника ${esc(p.name)}">${ICONS.close}</button></span>`).join("")
+    ? state.participants.map(p => `<span class="player-chip">${avatarHTML(p)}<span class="chip-name" title="${esc(p.name)}">${esc(p.name)}</span><button type="button" class="chip-remove" data-action="remove-participant" data-id="${p.id}" aria-label="Удалить участника ${esc(p.name)}">${ICONS.close}</button></span>`).join("")
     : `<div class="roster-empty"><span aria-hidden="true">👥</span>Пока никого. Добавьте хотя бы двух участников.</div>`;
   const count = document.getElementById("rosterCount");
   if (count) count.textContent = n ? `${n} из ${MAX_PLAYERS}` : "";
@@ -1271,7 +1276,6 @@ function addParticipant() {
   if (!input) return;
   const raw = input.value.replace(/\s+/g, " ").trim();
   if (!raw) { setNameError("Введите имя участника."); return; }
-  if (Array.from(raw).length > 20) { setNameError("Слишком длинное имя — максимум 20 символов."); return; }
   if (state.participants.length >= MAX_PLAYERS) { setNameError(`Максимум ${MAX_PLAYERS} участников.`); return; }
   const lower = raw.toLocaleLowerCase("ru-RU");
   if (state.participants.some(p => p.name.toLocaleLowerCase("ru-RU") === lower)) {
@@ -1475,7 +1479,7 @@ function scoreboardHTML(delta = null) {
     const bump = !!(delta && delta.playerId === p.id);
     return `<li class="score-row${isActive ? " is-active" : ""}">
       ${avatarHTML(p)}
-      <div class="score-info"><span class="score-name">${esc(p.name)}</span><span class="score-role">${isActive ? "показывает" : ""}</span></div>
+      <div class="score-info"><span class="score-name" title="${esc(p.name)}">${esc(p.name)}</span><span class="score-role">${isActive ? "показывает" : ""}</span></div>
       <span class="score-value${p.score < 0 ? " is-negative" : ""}${bump ? " bump" : ""}">${displayScore(p.score)}</span>
       ${bump ? `<span class="score-delta${delta.amount < 0 ? " neg" : ""}" aria-hidden="true">${scoreDeltaText(delta.amount)}</span>` : ""}
     </li>`;
@@ -1494,7 +1498,7 @@ function introArenaHTML() {
   return `<div class="intro-screen">
     <div class="turn-kicker">${kicker}</div>
     ${avatarHTML(p, "intro-avatar")}
-    <h2 tabindex="-1">Ход: ${esc(p.name)}!</h2>
+    <h2 tabindex="-1"${Array.from(p.name).length > 20 ? ' class="is-long"' : ""}>Ход: ${esc(p.name)}!</h2>
     <p class="intro-text">Передайте устройство тому, кто показывает. Остальные, не подглядывайте: сейчас появятся три слова, и одно из них нужно будет объяснить жестами.</p>
     <div class="intro-pills">
       <span class="pill">${ICONS.hand}Только жесты и мимика</span>
@@ -1519,7 +1523,7 @@ function offerArenaHTML() {
   return `<div class="offer-screen">
     <div class="offer-head">
       <div>
-        <div class="offer-meta">${categoryPillHTML(o.category)}<span class="turn-pill">${ICONS.user}Ход: ${esc(p.name)}</span></div>
+        <div class="offer-meta">${categoryPillHTML(o.category)}<span class="turn-pill${Array.from(p.name).length > 18 ? " is-long" : ""}">${ICONS.user}Ход: ${esc(p.name)}</span></div>
         <h2 tabindex="-1">Выбери слово</h2>
         <p>Одно из трёх — его и будешь показывать. Чем сложнее слово, тем больше баллов.</p>
       </div>
@@ -1565,7 +1569,7 @@ function activeArenaHTML() {
     ? "Нажми «Угадали!», когда слово назовут. Если время выйдет само — попытка сгорит, а баллы за слово не начислятся."
     : "Нажми «Угадали!», когда слово назовут. Таймера нет — играйте, пока не надоест.";
   return `<div class="active-screen">
-    <div class="active-meta">${categoryPillHTML(c.category)}<span class="turn-pill">${ICONS.user}Показывает: ${esc(p.name)}</span></div>
+    <div class="active-meta">${categoryPillHTML(c.category)}<span class="turn-pill${Array.from(p.name).length > 18 ? " is-long" : ""}">${ICONS.user}Показывает: ${esc(p.name)}</span></div>
     <div class="active-main">
       <div class="active-word-card active-word-card--${c.difficulty}">
         <div class="active-word-top"><span class="diff-pill"><i></i>${d.name}</span><span class="points-badge">+${d.points} ${plural(d.points, ["балл", "балла", "баллов"])} за слово</span></div>
@@ -1752,6 +1756,7 @@ function finalScreenHTML() {
   const { sorted, winners, early } = state.finalData;
   const topScore = winners.length ? winners[0].score : 0;
   const names = winners.map(p => esc(p.name));
+  const winnersLen = winners.reduce((n, w) => n + Array.from(w.name).length + 3, 0);
   let heading;
   if (winners.length === 1) heading = `Победитель — <span class="accent">${names[0]}</span>`;
   else if (winners.length === 2) heading = `Победители — <span class="accent">${names[0]} и ${names[1]}</span>`;
@@ -1783,7 +1788,7 @@ function finalScreenHTML() {
       <div class="podium-card">
         <span class="podium-medal" aria-hidden="true">${medals[rank - 1]}</span>
         ${avatarHTML(p, "podium-avatar")}
-        <span class="podium-name">${esc(p.name)}</span>
+        <span class="podium-name" title="${esc(p.name)}">${esc(p.name)}</span>
         <span class="podium-score">${displayScore(p.score)}<small>${plural(p.score, ["балл", "балла", "баллов"])}</small></span>
         <span class="podium-stats">${p.guessed} ${plural(p.guessed, ["слово", "слова", "слов"])} · ${p.replaced} ${plural(p.replaced, ["замена", "замены", "замен"])}</span>
       </div>
@@ -1794,7 +1799,7 @@ function finalScreenHTML() {
   const restHTML = rest.length ? `<div class="final-rest" aria-label="Остальные участники">${rest.map((p, i) => `<div class="final-row">
     <span class="place">${ranks[i + 3]}</span>
     ${avatarHTML(p)}
-    <span class="final-name">${esc(p.name)}</span>
+    <span class="final-name" title="${esc(p.name)}">${esc(p.name)}</span>
     <span class="final-stats">${p.guessed} ${plural(p.guessed, ["слово", "слова", "слов"])} · ${p.replaced} ${plural(p.replaced, ["замена", "замены", "замен"])}</span>
     <span class="final-score${p.score < 0 ? " neg" : ""}">${displayScore(p.score)}</span>
   </div>`).join("")}</div>` : "";
@@ -1804,7 +1809,7 @@ function finalScreenHTML() {
   <main class="final-shell">
     <section class="final-hero">
       <span class="eyebrow warm">${eyebrow}</span>
-      <h1 tabindex="-1">${heading}</h1>
+      <h1${winnersLen > 34 ? ' class="is-long"' : ""} tabindex="-1">${heading}</h1>
       <p>${subtitle}</p>
     </section>
     <div class="podium" role="list" aria-label="Пьедестал победителей">${podium}</div>
